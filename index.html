@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Driveway Gleam — Mobile Car Detailing in Houston | Showroom Shine, Right in Your Driveway</title>
+<meta name="description" content="Verified mobile detailers come to your Houston home. Flat prices from $99, payment held until you approve the shine, and a 48-hour re-clean promise.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+  <div class="wrap header__in">
+    <a class="logo" href="#top" aria-label="Driveway Gleam home">
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M6 30 C14 14, 26 8, 35 9" stroke="#C9A24B" stroke-width="3" stroke-linecap="round"/>
+        <path d="M31 3 L32.6 7.4 L37 9 L32.6 10.6 L31 15 L29.4 10.6 L25 9 L29.4 7.4 Z" fill="#C9A24B"/>
+      </svg>
+      <span style="color:#fff">Driveway&nbsp;<span>Gleam</span></span>
+    </a>
+    <nav class="nav">
+      <a href="book.html">See Prices</a>
+      <a href="#how">How It Works</a>
+      <a href="detailers.html">Detailers</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+    <a class="btn btn--gold" href="book.html">Book Now</a>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="hero__bg">
+    <img src="https://images.pexels.com/photos/6873121/pexels-photo-6873121.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="A glossy black car covered in wash foam during a professional hand detail">
+  </div>
+  <div class="wrap">
+   <div class="hero__in">
+    <h1>Showroom shine, right in <em>your driveway.</em></h1>
+    <p class="hero__sub">Verified mobile detailers come to your Houston home. Flat prices, paid safely online, and your money is held until you approve the shine.</p>
+    <form class="zipbox" id="zipForm">
+      <input type="text" id="zipInput" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="Enter your ZIP code" aria-label="Enter your ZIP code">
+      <button class="btn btn--gold" type="submit">Check My Area</button>
+    </form>
+    <p class="zipmsg" id="zipMsg" role="status"></p>
+    <ul class="truststrip">
+      <li><span class="dot"></span>ID-Verified Detailers</li>
+      <li><span class="dot"></span>Price Locked at Booking</li>
+      <li><span class="dot"></span>48-Hour Re-Clean Promise</li>
+    </ul>
+   </div>
+  </div>
+</section>
+
+<!-- ================= PACKAGES ================= -->
+<section class="section section--off" id="packages">
+  <div class="wrap">
+    <p class="eyebrow">Packages &amp; Prices</p>
+    <h2>Three packages. One flat price. No surprises.</h2>
+    <p class="lede lede--dark">Every package includes a full before-and-after photo set and the 48-Hour Re-Clean Promise. The price you see is the price you pay.</p>
+    <div class="pkg-grid">
+      <article class="pkg">
+        <p class="pkg__name">Essential Shine</p>
+        <p class="pkg__price">$99</p>
+        <p class="pkg__time">About 1 hour · regular upkeep for already-clean cars</p>
+        <ul>
+          <li><span class="tick">✓</span>Exterior hand wash and dry</li>
+          <li><span class="tick">✓</span>Wheels, tires, and tire shine</li>
+          <li><span class="tick">✓</span>Full vacuum — seats, carpets, and trunk</li>
+          <li><span class="tick">✓</span>Glass inside and out</li>
+          <li><span class="tick">✓</span>Dash, console, and door wipe-down</li>
+          <li><span class="tick">✓</span>Door jambs wiped</li>
+        </ul>
+        <a class="btn btn--dark btn--block" href="book.html">Book This Package</a>
+      </article>
+      <article class="pkg pkg--hero">
+        <span class="pkg__badge">Most Popular</span>
+        <p class="pkg__name">Full Gleam</p>
+        <p class="pkg__price">$199</p>
+        <p class="pkg__time">About 2–3 hours · the full reset, inside and out</p>
+        <ul>
+          <li><span class="tick">✓</span>Everything in Essential Shine</li>
+          <li><span class="tick">✓</span>Mats washed</li>
+          <li><span class="tick">✓</span>Spray wax and sealant shine</li>
+          <li><span class="tick">✓</span>Leather cleaned and conditioned</li>
+          <li><span class="tick">✓</span>Deep interior detail, vents to trunk</li>
+          <li><span class="tick">✓</span>Your top concerns handled first</li>
+        </ul>
+        <a class="btn btn--gold btn--block" href="book.html">Book This Package</a>
+      </article>
+      <article class="pkg">
+        <p class="pkg__name">Premium Gleam</p>
+        <p class="pkg__price">$299</p>
+        <p class="pkg__time">About 3–4 hours · deep clean plus protection</p>
+        <ul>
+          <li><span class="tick">✓</span>Everything in Full Gleam</li>
+          <li><span class="tick">✓</span>Seat and carpet shampoo extraction</li>
+          <li><span class="tick">✓</span>Clay treatment and one-step machine polish</li>
+          <li><span class="tick">✓</span>Ceramic spray protection, up to 6 months</li>
+          <li><span class="tick">✓</span>Engine bay wipe-down</li>
+          <li><span class="tick">✓</span>Odour neutraliser</li>
+        </ul>
+        <a class="btn btn--dark btn--block" href="book.html">Book This Package</a>
+      </article>
+    </div>
+    <p class="pkg-note">Price locked at booking. One simple size grid applies: SUV / Truck adds $30 to Full and Premium ($20 to Essential); 3-Row / XL adds $50 to Full and Premium ($30 to Essential). That grid is the only adjustment — ever. No condition fees, no travel fees, no new total on your driveway.</p>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="section section--dark" id="how">
+  <div class="wrap">
+    <p class="eyebrow">How It Works</p>
+    <h2>Booked in 2 minutes. Done in your driveway.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step__num">1</div>
+        <h3>Pick your package and time</h3>
+        <p>Choose your package, your vehicle size, and an arrival window that suits your day.</p>
+      </div>
+      <div class="step">
+        <div class="step__num">2</div>
+        <h3>Pay safely online</h3>
+        <p>You pay by card when you book. We hold your payment — it is not released yet.</p>
+      </div>
+      <div class="step">
+        <div class="step__num">3</div>
+        <h3>Your detailer arrives</h3>
+        <p>A verified detailer arrives in your window with water, power, and everything needed.</p>
+      </div>
+      <div class="step">
+        <div class="step__num">4</div>
+        <h3>Approve the shine</h3>
+        <p>You check the finished car and the photo checklist. Approve it, and only then is payment released.</p>
+      </div>
+    </div>
+    <p class="how-note"><b>You do not need to be home the whole time.</b> You do need to approve the finish — in person, or from the after photos we send you.</p>
+    <a class="section-cta" href="book.html">Book Now →</a>
+  </div>
+</section>
+
+<!-- ================= BEFORE / AFTER ================= -->
+<section class="section section--dark" id="results" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Before / After</p>
+    <h2>Real cars. Real driveways. Real shine.</h2>
+    <p class="lede">Drag the line. Every finished job on Driveway Gleam is photographed the same way — before a drop of water, and again at the finish.</p>
+    <div class="ba" id="baBox">
+      <img class="ba__before" src="https://images.pexels.com/photos/6873121/pexels-photo-6873121.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="A black car before its detail, shown dull">
+      <img class="ba__after" src="https://images.pexels.com/photos/6873121/pexels-photo-6873121.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="The same black car after a Full Gleam detail, glossy and clean">
+      <span class="ba__tag ba__tag--l">Before</span>
+      <span class="ba__tag ba__tag--r">After</span>
+      <div class="ba__line"></div>
+      <input class="ba__range" id="baRange" type="range" min="0" max="100" value="55" aria-label="Slide to compare before and after">
+    </div>
+    <div class="ba-cap">
+      <span><b>Full Gleam</b> — Black sedan</span>
+      <span>Houston launch gallery</span>
+      <span>Before photos are taken before work starts, on every job</span>
+    </div>
+    <p class="ba-note">Preview note: this panel shows the finish standard and the slider design. At launch, every gallery entry is a real completed Houston job — the same car, the same angle, with its detailer named.</p>
+    <a class="section-cta" href="book.html">Book Now →</a>
+  </div>
+</section>
+
+<!-- ================= DETAILERS ================= -->
+<section class="section" id="detailers">
+  <div class="wrap">
+    <p class="eyebrow">Our Detailers</p>
+    <h2>Pick your detailer, not a random van.</h2>
+    <p class="lede lede--dark">No profile goes live until every check passes: government photo ID, a 30-second intro video, proof of real work, a background check, and a signed standards agreement. Founding detailer profiles open at launch.</p>
+    <div class="det-grid">
+      <article class="det">
+        <div class="det__img"><img src="https://images.pexels.com/photos/6872144/pexels-photo-6872144.jpeg?auto=compress&cs=tinysrgb&w=900" alt="A Driveway Gleam founding detailer with her rinse lance beside a black car"></div>
+        <div class="det__body">
+          <div class="det__top">
+            <span class="det__name">Maya</span>
+            <span class="vbadge">✓ ID Verified</span>
+            <span class="newbadge">New</span>
+          </div>
+          <div class="det__meta">
+            <span>Founding Detailer — Houston</span>
+            <span>Areas: Katy · Cypress · Energy Corridor</span>
+            <span>Own water and power on board</span>
+            <span>First 3 jobs platform-reviewed, photo by photo</span>
+          </div>
+          <a class="btn btn--dark btn--block" href="book.html?detailer=maya">Book Maya</a>
+        </div>
+      </article>
+      <article class="det">
+        <div class="det__img"><img src="https://images.pexels.com/photos/6872176/pexels-photo-6872176.jpeg?auto=compress&cs=tinysrgb&w=900" alt="A Driveway Gleam founding detailer hand-washing a foam-covered sports car"></div>
+        <div class="det__body">
+          <div class="det__top">
+            <span class="det__name">Andre</span>
+            <span class="vbadge">✓ ID Verified</span>
+            <span class="newbadge">New</span>
+          </div>
+          <div class="det__meta">
+            <span>Founding Detailer — Houston</span>
+            <span>Areas: Sugar Land · Missouri City · Pearland</span>
+            <span>Own water and power on board</span>
+            <span>First 3 jobs platform-reviewed, photo by photo</span>
+          </div>
+          <a class="btn btn--dark btn--block" href="book.html?detailer=andre">Book Andre</a>
+        </div>
+      </article>
+      <article class="det">
+        <div class="det__img"><img src="https://images.pexels.com/photos/31390691/pexels-photo-31390691.jpeg?auto=compress&cs=tinysrgb&w=900" alt="A Driveway Gleam founding detailer cleaning a steering wheel by hand"></div>
+        <div class="det__body">
+          <div class="det__top">
+            <span class="det__name">Luis</span>
+            <span class="vbadge">✓ ID Verified</span>
+            <span class="newbadge">New</span>
+          </div>
+          <div class="det__meta">
+            <span>Founding Detailer — Houston</span>
+            <span>Areas: Spring · The Woodlands · Humble</span>
+            <span>Own water and power on board</span>
+            <span>First 3 jobs platform-reviewed, photo by photo</span>
+          </div>
+          <a class="btn btn--dark btn--block" href="book.html?detailer=luis">Book Luis</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GLEAM PLAN ================= -->
+<section class="section section--dark" id="plan">
+  <div class="wrap">
+    <p class="eyebrow">The Gleam Plan</p>
+    <h2>Two cars? One plan. Always clean.</h2>
+    <div class="plan">
+      <div class="plan__copy">
+        <h3 style="font-size:24px">The Household Plan</h3>
+        <ul>
+          <li><span class="tick" style="color:var(--gold)">✓</span>One maintenance visit per car, every month</li>
+          <li><span class="tick" style="color:var(--gold)">✓</span>Starts after your first Full Gleam</li>
+          <li><span class="tick" style="color:var(--gold)">✓</span>Priority slots with your own detailer</li>
+          <li><span class="tick" style="color:var(--gold)">✓</span>Skip or move a visit by text</li>
+          <li><span class="tick" style="color:var(--gold)">✓</span>An unused visit rolls to the next month, once</li>
+          <li><span class="tick" style="color:var(--gold)">✓</span>Cancel anytime after your first 3 visits</li>
+        </ul>
+      </div>
+      <div class="plan__price">
+        <div class="amount">$149</div>
+        <div class="per">per month · for 2 cars</div>
+        <p>One car instead? The Single Car Plan is $89/mo. Every-2-Weeks care for one car is $169/mo.</p>
+        <a class="btn" href="book.html">Start With a Full Gleam</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS (honest launch state) ================= -->
+<section class="section" id="reviews" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Reviews</p>
+    <h2>Reviews from finished driveways only.</h2>
+    <div class="rev-panel">
+      <h3>This space fills one way: with real, finished jobs.</h3>
+      <p>Driveway Gleam is launching in Houston. A review can only exist after a paid, completed job that the client approved from its photo checklist — attached to the named detailer, with that job's after photo. No imported stars. No borrowed quotes. The first founding reviews will appear here as the first Houston driveways are finished.</p>
+    </div>
+    <a class="section-cta section-cta--dark" href="book.html">Book Now →</a>
+  </div>
+</section>
+
+<!-- ================= GUARANTEE / TWO-SIDED TRUST ================= -->
+<section class="section section--dark" id="guarantee">
+  <div class="wrap">
+    <p class="eyebrow">Our Guarantee</p>
+    <h2>Your payment stays held until you say it shines.</h2>
+    <div class="g-grid">
+      <div class="g-card">
+        <h3><span class="gld">Payment held</span> safely</h3>
+        <p>You pay by card at booking. We hold it. It reaches your detailer only after you approve the finished car — or automatically 24 hours after completion, so a silent phone never traps anyone. Your re-clean right applies either way.</p>
+      </div>
+      <div class="g-card">
+        <h3><span class="gld">Before photos</span> before we start</h3>
+        <p>Your detailer photographs the car from 8 angles before a drop of water, including every existing scratch and stain. The record protects you from missed spots — and your detailer from old-damage blame.</p>
+      </div>
+      <div class="g-card">
+        <h3><span class="gld">48-Hour</span> Re-Clean Promise</h3>
+        <p>Spot something we missed within 48 hours? Send one photo. We return and re-clean that area free, in a slot inside 48 hours of your claim — or you choose a $25 credit or a full package refund if we miss that slot.</p>
+      </div>
+    </div>
+    <div class="promise">
+      <h3>The Driveway Gleam promise, on one screen</h3>
+      <ol>
+        <li><span><b>We arrive in the window</b> — or you get $20, automatically.</span></li>
+        <li><span><b>The price you booked</b> is the price you pay.</span></li>
+        <li><span><b>Your payment is held</b> until you approve the checklist.</span></li>
+        <li><span><b>Photos before we start,</b> photos when we finish — yours to keep.</span></li>
+        <li><span><b>Missed a spot?</b> Photo, tap, we return within 48 hours — free.</span></li>
+        <li><span><b>A human answers</b> within 2 hours, 7 days a week.</span></li>
+      </ol>
+    </div>
+    <div class="two">
+      <div class="two__card two__card--client">
+        <h3>Protected as a client</h3>
+        <ul>
+          <li><span class="tick">✓</span>Price locked at booking — no new total on your driveway</li>
+          <li><span class="tick">✓</span>Late arrival means a $20 credit, applied without you asking</li>
+          <li><span class="tick">✓</span>If we ever no-show: full refund plus a $25 credit</li>
+          <li><span class="tick">✓</span>Free reschedule up to 12 hours before your slot</li>
+          <li><span class="tick">✓</span>Verified detailers only — ID, video, and background checked</li>
+        </ul>
+      </div>
+      <div class="two__card two__card--worker">
+        <h3>Protected as a detailer</h3>
+        <ul>
+          <li><span class="tick" style="color:var(--gold)">✓</span>Every client is identity- and address-verified before you are dispatched</li>
+          <li><span class="tick" style="color:var(--gold)">✓</span>Client no-show? You still receive a $30 travel fee from the held payment</li>
+          <li><span class="tick" style="color:var(--gold)">✓</span>Late cancellation under 4 hours? The fee is shared with you</li>
+          <li><span class="tick" style="color:var(--gold)">✓</span>An abusive or unsafe job: you may stop and leave — pay protected, no penalty</li>
+          <li><span class="tick" style="color:var(--gold)">✓</span>Pay released the same day on approval — a fixed, published timeline</li>
+        </ul>
+      </div>
+    </div>
+    <a class="section-cta" href="book.html">Book Now →</a>
+  </div>
+</section>
+
+<!-- ================= TURO HOSTS ================= -->
+<section class="turo" id="hosts">
+  <div class="wrap turo__in">
+    <div>
+      <p class="eyebrow">For Turo &amp; Car-Share Hosts</p>
+      <h2>Turnover Gleam: guest-ready between every trip.</h2>
+      <p class="lede">Built for hosts near IAH and HOU whose next guest is already booked. Your turnover window is treated like a flight deadline — because for your rating, it is one.</p>
+      <a class="btn btn--gold" href="book.html" style="margin-top:28px">Book a Turnover Clean</a>
+    </div>
+    <ul>
+      <li><span class="tick" style="color:var(--gold)">✓</span><span><b style="color:#fff">Timestamped photo set in 15 minutes.</b> The 8 standard angles Turo claims are decided on, delivered to your phone after every turnover.</span></li>
+      <li><span class="tick" style="color:var(--gold)">✓</span><span><b style="color:#fff">Standing slots around your trip calendar.</b> Book the pattern once; turnovers follow your bookings automatically.</span></li>
+      <li><span class="tick" style="color:var(--gold)">✓</span><span><b style="color:#fff">Late costs us, not you.</b> If we miss your window and it costs you a guest rating or a booking, that turnover is free — and so is the next one.</span></li>
+      <li><span class="tick" style="color:var(--gold)">✓</span><span><b style="color:#fff">One monthly invoice</b> for every car, plus a deep Reset at the standard Full Gleam $199 whenever a car needs it.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section section--off" id="faq">
+  <div class="wrap">
+    <p class="eyebrow">FAQ</p>
+    <h2>Questions, answered straight.</h2>
+    <div class="faq">
+      <details>
+        <summary>Do you bring water and power?</summary>
+        <p>Yes. Our detailers arrive fully equipped with their own water and power. You just provide the car and the driveway.</p>
+      </details>
+      <details>
+        <summary>How long does it take?</summary>
+        <p>Essential Shine takes about 1 hour, Full Gleam about 2–3 hours, and Premium Gleam about 3–4 hours, depending on vehicle size.</p>
+      </details>
+      <details>
+        <summary>When do I pay?</summary>
+        <p>You pay by card when you book. We hold the payment. It is released to your detailer after you approve the finished car — or automatically 24 hours after completion if you have gone quiet. Your 48-hour re-clean right applies either way.</p>
+      </details>
+      <details>
+        <summary>What if I am not happy?</summary>
+        <p>Tell us within 48 hours with a photo. We come back and re-clean the missed area free, in a slot inside 48 hours of your claim. If we miss that slot, you choose a $25 credit or a full package refund.</p>
+      </details>
+      <details>
+        <summary>What about scratches that were already there?</summary>
+        <p>Your detailer photographs the car from 8 angles before starting. Existing marks are recorded and shared with you, so nobody argues about them later.</p>
+      </details>
+      <details>
+        <summary>Can I reschedule?</summary>
+        <p>Yes — free of charge up to 12 hours before your slot, from your booking link. Inside 12 hours, a late-cancellation fee applies and is shared with your detailer, whose hours were reserved for you.</p>
+      </details>
+      <details>
+        <summary>Which areas do you serve?</summary>
+        <p>Greater Houston launch areas, checked live by ZIP when you book — including the Inner Loop, Katy, Sugar Land, Cypress, Spring, The Woodlands, and Pearland. Outside the zone? Join the waitlist and we will tell you the moment we arrive.</p>
+      </details>
+    </div>
+    <a class="section-cta section-cta--dark" href="book.html">Ready? Book Now →</a>
+  </div>
+</section>
+
+<!-- ================= BOOKING CTA ================= -->
+<section class="section section--dark" id="book">
+  <div class="wrap" style="text-align:center">
+    <p class="eyebrow">Book Now</p>
+    <h2>Book in under 2 minutes.</h2>
+    <p class="lede" style="margin-left:auto;margin-right:auto">Four steps. No account needed, no phone call, no app to download. Your payment is held safely until you approve the shine.</p>
+    <a class="btn btn--gold" href="book.html" style="margin-top:30px">Start My Booking</a>
+    <p style="margin-top:20px;color:var(--silver);font-size:15px">Already booked? <a href="track.html" style="color:var(--gold);font-weight:700">Track your booking →</a></p>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="section finalcta">
+  <div class="wrap">
+    <h2>Your driveway is the detail shop now.</h2>
+    <p class="lede lede--dark" style="margin-left:auto;margin-right:auto">Flat price. Verified detailer. Payment held until it shines.</p>
+    <a class="btn btn--gold" href="book.html">Check My ZIP &amp; Book</a>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot__brand">
+        <a class="logo" href="#top" aria-label="Driveway Gleam home">
+          <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M6 30 C14 14, 26 8, 35 9" stroke="#C9A24B" stroke-width="3" stroke-linecap="round"/>
+            <path d="M31 3 L32.6 7.4 L37 9 L32.6 10.6 L31 15 L29.4 10.6 L25 9 L29.4 7.4 Z" fill="#C9A24B"/>
+          </svg>
+          <span style="color:#fff">Driveway&nbsp;<span>Gleam</span></span>
+        </a>
+        <p>Showroom shine, right in your driveway. Verified mobile detailing across Greater Houston.</p>
+      </div>
+      <div>
+        <h4>Service Areas</h4>
+        <ul>
+          <li>Inner Loop</li>
+          <li>Katy</li>
+          <li>Sugar Land</li>
+          <li>Cypress</li>
+          <li>Spring · The Woodlands</li>
+          <li>Pearland</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="book.html">See Prices</a></li>
+          <li><a href="detailers.html">Detailers</a></li>
+          <li><a href="plan.html">The Gleam Plan</a></li>
+          <li><a href="hosts.html">For Turo Hosts</a></li>
+          <li><a href="join.html">Join as a Detailer</a></li>
+          <li><a href="track.html">Track My Booking</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Good to Know</h4>
+        <ul>
+          <li>Open 7 days · 8 AM – 7 PM</li>
+          <li><a href="#guarantee">Our Guarantee</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="faq.html">Refund &amp; Re-Clean Policy</a></li>
+          <li><a href="faq.html#contact">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__base">
+      <span>© 2026 Driveway Gleam · Houston, Texas</span>
+      <span>Prices locked at booking. Payment held until you approve the shine.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= MOBILE BAR ================= -->
+<div class="mobilebar">
+  <div class="from"><small>Mobile detailing from</small>$99 · at your home</div>
+  <a class="btn btn--gold" href="book.html">Book Now</a>
+</div>
+
+<script>
+// ZIP checker (hero) + booking ZIP share one simple rule: Greater Houston launch ZIPs begin 770–775.
+function zipVerdict(zip){
+  if(!/^\d{5}$/.test(zip)) return {cls:'wait', msg:'Please enter a 5-digit ZIP code.'};
+  var p = parseInt(zip.slice(0,3),10);
+  if(p>=770 && p<=775) return {cls:'ok', msg:'Yes — we detail in your area. Taking you to booking…'};
+  return {cls:'wait', msg:'We are not in your area yet. Join the waitlist at booking and we will text you the moment we arrive.'};
+}
+document.getElementById('zipForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var v = zipVerdict(document.getElementById('zipInput').value.trim());
+  var m = document.getElementById('zipMsg');
+  m.textContent = v.msg; m.className = 'zipmsg ' + v.cls;
+});
+
+// Before / After slider
+var baBox = document.getElementById('baBox');
+document.getElementById('baRange').addEventListener('input', function(){
+  baBox.style.setProperty('--split', this.value + '%');
+});
+
+document.getElementById('zipForm').addEventListener('submit', function(){
+  var z = document.getElementById('zipInput').value.trim();
+  if(/^\d{5}$/.test(z)){
+    var p = parseInt(z.slice(0,3),10);
+    if(p>=770 && p<=775){ window.location.href = 'book.html?zip=' + encodeURIComponent(z); }
+  }
+});
+</script>
+</body>
+</html>
