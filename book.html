@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Detail — Driveway Gleam | Mobile Car Detailing in Houston</title>
+<meta name="description" content="Book a verified mobile detailer in Houston in under 2 minutes. Flat prices from $99, payment held until you approve the shine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap header__in">
+    <a class="logo" href="index.html" aria-label="Driveway Gleam home">
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M6 30 C14 14, 26 8, 35 9" stroke="#C9A24B" stroke-width="3" stroke-linecap="round"/>
+        <path d="M31 3 L32.6 7.4 L37 9 L32.6 10.6 L31 15 L29.4 10.6 L25 9 L29.4 7.4 Z" fill="#C9A24B"/>
+      </svg>
+      <span style="color:#fff">Driveway&nbsp;<span>Gleam</span></span>
+    </a>
+    <nav class="nav">
+      <a href="book.html">See Prices</a>
+      <a href="index.html#how">How It Works</a>
+      <a href="detailers.html">Detailers</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+    <a class="btn btn--gold" href="book.html">Book Now</a>
+  </div>
+</header>
+
+<section class="pagehero">
+  <div class="wrap">
+    <p class="eyebrow">Book Now</p>
+    <h1>Book in under <em>2 minutes.</em></h1>
+    <p class="lede">Four short steps. The price you see is locked, and your payment is held safely until you approve the shine.</p>
+  </div>
+</section>
+
+<section class="section section--dark" style="padding-top:56px">
+  <div class="wrap">
+    <form class="wizard" id="wizForm" novalidate>
+      <div class="stepsbar" id="stepsBar">
+        <span data-bar="1" class="on">Step 1 of 4 — Your ZIP and car size</span>
+        <span data-bar="2">Step 2 of 4 — Pick a package</span>
+        <span data-bar="3">Step 3 of 4 — Pick a detailer and time</span>
+        <span data-bar="4">Step 4 of 4 — Pay and confirm</span>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="wiz-panel on" data-panel="1">
+        <label class="f-label" for="bZip">Your ZIP code</label>
+        <input class="f-input" id="bZip" type="text" inputmode="numeric" maxlength="5" placeholder="e.g. 77002" autocomplete="postal-code">
+        <p class="zipmsg" id="zipMsg" role="status" style="color:#4A5258"></p>
+        <span class="f-label">Vehicle size</span>
+        <div class="f-row" id="sizeRow">
+          <span class="chip"><input type="radio" name="size" value="car" checked><label>Car<small>Package price as shown</small></label></span>
+          <span class="chip"><input type="radio" name="size" value="suv"><label>SUV / Truck<small>Size grid applies</small></label></span>
+          <span class="chip"><input type="radio" name="size" value="xl"><label>3-Row / XL<small>Size grid applies</small></label></span>
+        </div>
+        <p class="pkg-note" style="margin-top:20px">One simple size grid: SUV / Truck adds $30 to Full and Premium ($20 to Essential); 3-Row / XL adds $50 to Full and Premium ($30 to Essential). That grid is the only adjustment — ever.</p>
+        <div class="err" id="err1"></div>
+        <div class="wiz-nav"><button type="button" class="btn btn--gold" data-next="2">Next — Pick a Package</button></div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="wiz-panel" data-panel="2">
+        <span class="f-label">Package</span>
+        <div class="f-row" id="pkgRow">
+          <span class="chip"><input type="radio" name="pkg" value="essential"><label>Essential Shine<small>$99 · about 1 hour</small></label></span>
+          <span class="chip"><input type="radio" name="pkg" value="full" checked><label>Full Gleam ★ Most Popular<small>$199 · about 2–3 hours</small></label></span>
+          <span class="chip"><input type="radio" name="pkg" value="premium"><label>Premium Gleam<small>$299 · about 3–4 hours</small></label></span>
+        </div>
+        <span class="f-label">Add-ons — fixed prices, approved by you now</span>
+        <div class="addons" id="addonList">
+          <label><input type="checkbox" class="addon" value="49" data-name="Pet hair removal">Pet hair removal <span class="ap">+$49</span></label>
+          <label><input type="checkbox" class="addon" value="39" data-name="Seat shampoo (per row)">Seat shampoo (per row) <span class="ap">+$39</span></label>
+          <label><input type="checkbox" class="addon" value="59" data-name="Carpet extraction upgrade">Carpet extraction upgrade <span class="ap">+$59</span></label>
+          <label><input type="checkbox" class="addon" value="79" data-name="Ceramic spray upgrade">Ceramic spray upgrade <span class="ap">+$79</span></label>
+          <label><input type="checkbox" class="addon" value="69" data-name="Headlight restoration (pair)">Headlight restoration (pair) <span class="ap">+$69</span></label>
+          <label><input type="checkbox" class="addon" value="49" data-name="Engine bay detail upgrade">Engine bay detail upgrade <span class="ap">+$49</span></label>
+          <label><input type="checkbox" class="addon" value="39" data-name="Odour bomb treatment">Odour bomb treatment <span class="ap">+$39</span></label>
+          <label><input type="checkbox" class="addon" value="25" data-name="Child seat deep clean">Child seat deep clean <span class="ap">+$25</span></label>
+        </div>
+        <div class="totalrow"><span class="t">Total — locked at this price</span><span class="amt" id="totalAmt2">$199</span></div>
+        <div class="wiz-nav">
+          <button type="button" class="btn btn--line" data-back="1">Back</button>
+          <button type="button" class="btn btn--gold" data-next="3">Next — Detailer and Time</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="wiz-panel" data-panel="3">
+        <span class="f-label">Your detailer</span>
+        <div class="f-row" id="detRow">
+          <span class="chip"><input type="radio" name="detailer" value="First available verified detailer" checked><label>First available<small>Fastest slot, verified either way</small></label></span>
+          <span class="chip"><input type="radio" name="detailer" value="Maya" data-key="maya"><label>Maya<small>Katy · Cypress · Energy Corridor</small></label></span>
+          <span class="chip"><input type="radio" name="detailer" value="Andre" data-key="andre"><label>Andre<small>Sugar Land · Missouri City · Pearland</small></label></span>
+          <span class="chip"><input type="radio" name="detailer" value="Luis" data-key="luis"><label>Luis<small>Spring · The Woodlands · Humble</small></label></span>
+        </div>
+        <span class="f-label">Date and arrival window</span>
+        <div class="f-row">
+          <input class="f-input" type="date" id="bDate" style="flex:1;min-width:200px">
+          <select class="f-select" id="bWindow" style="flex:1;min-width:200px">
+            <option>8:00–9:30 AM window</option>
+            <option>11:00 AM–12:30 PM window</option>
+            <option>2:00–3:30 PM window</option>
+            <option>4:00–5:30 PM window</option>
+          </select>
+        </div>
+        <p class="pkg-note" style="margin-top:16px">You get a 90-minute arrival window, in writing. Your detailer texts you the day before, and again when they are on the way. Late arrival means a $20 credit — automatically.</p>
+        <div class="err" id="err3"></div>
+        <div class="wiz-nav">
+          <button type="button" class="btn btn--line" data-back="2">Back</button>
+          <button type="button" class="btn btn--gold" data-next="4">Next — Pay and Confirm</button>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="wiz-panel" data-panel="4">
+        <span class="f-label">Your booking</span>
+        <div class="summarybox"><dl id="sumList"></dl></div>
+        <span class="f-label">Your details</span>
+        <div class="f-row">
+          <input class="f-input" type="text" id="bName" placeholder="Full name" style="flex:1;min-width:200px" autocomplete="name">
+          <input class="f-input" type="tel" id="bPhone" placeholder="Mobile number for job-day texts" style="flex:1;min-width:200px" autocomplete="tel">
+        </div>
+        <input class="f-input" type="text" id="bAddress" placeholder="Street address — where the car will be" style="margin-top:10px" autocomplete="street-address">
+        <input class="f-input" type="text" id="bConcerns" placeholder="What bothers you most about your car right now? (up to 3 things — handled first)" style="margin-top:10px">
+        <div class="f-row" style="margin-top:10px;align-items:center">
+          <label for="bScent" style="font-family:var(--font-head);font-weight:700;font-size:15px">Finishing scent:</label>
+          <select class="f-select" id="bScent" style="flex:1;min-width:200px">
+            <option>Unscented (recommended)</option>
+            <option>Light Fresh</option>
+            <option>New Car</option>
+          </select>
+        </div>
+        <span class="f-label">Payment — held safely until you approve the shine</span>
+        <input class="f-input" type="text" id="cardNum" inputmode="numeric" autocomplete="off" placeholder="Card number" maxlength="23">
+        <div class="f-row" style="margin-top:10px">
+          <input class="f-input" type="text" id="cardExp" inputmode="numeric" autocomplete="off" placeholder="Expiry (MM / YY)" maxlength="9" style="flex:1;min-width:140px">
+          <input class="f-input" type="text" id="cardCvc" inputmode="numeric" autocomplete="off" placeholder="CVC" maxlength="4" style="flex:1;min-width:120px">
+          <input class="f-input" type="text" id="cardName" autocomplete="off" placeholder="Name on card" style="flex:2;min-width:180px">
+        </div>
+        <div class="totalrow"><span class="t">Total — locked at this price</span><span class="amt" id="totalAmt4">$199</span></div>
+        <p class="heldline">Your card places a hold for this amount. The payment is released to your detailer only after you approve the finished car — or automatically 24 hours after completion. The 48-Hour Re-Clean Promise applies either way.</p>
+        <div class="err" id="err4"></div>
+        <div class="wiz-nav">
+          <button type="button" class="btn btn--line" data-back="3">Back</button>
+          <button type="submit" class="btn btn--gold" id="payBtn">Pay $199 — held safely until you approve the shine</button>
+        </div>
+      </div>
+
+      <!-- CONFIRMED -->
+      <div class="wiz-panel" data-panel="5">
+        <p class="eyebrow" style="margin-bottom:8px">Booking Confirmed</p>
+        <h3 style="font-size:26px">You are booked in. Here is your reference:</h3>
+        <p class="bigref" id="confRef" style="margin:14px 0 6px">DG-000000</p>
+        <p style="font-size:15.5px;color:#4A5258;max-width:620px">Keep this reference — you can follow your booking any time on the <a href="track.html" style="color:var(--gold-dark);font-weight:700">Track My Booking</a> page.</p>
+        <div class="summarybox" style="margin-top:22px"><dl id="confList"></dl></div>
+        <span class="f-label">What happens next</span>
+        <ul style="list-style:none;display:grid;gap:11px;font-size:15.5px">
+          <li style="display:flex;gap:10px"><span class="tick">1.</span>The day before, you get a text with your detailer's name and photo.</li>
+          <li style="display:flex;gap:10px"><span class="tick">2.</span>On the day, you get an "on my way" text with a live arrival time.</li>
+          <li style="display:flex;gap:10px"><span class="tick">3.</span>Your detailer photographs the car before starting, then works through your checklist.</li>
+          <li style="display:flex;gap:10px"><span class="tick">4.</span>You receive the after photos, approve the shine, and only then is payment released.</li>
+        </ul>
+        <div class="wiz-nav">
+          <a class="btn btn--gold" id="trackBtn" href="track.html">Track My Booking</a>
+          <a class="btn btn--line" href="index.html">Back to Home</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot__brand">
+        <a class="logo" href="index.html" aria-label="Driveway Gleam home">
+          <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M6 30 C14 14, 26 8, 35 9" stroke="#C9A24B" stroke-width="3" stroke-linecap="round"/>
+            <path d="M31 3 L32.6 7.4 L37 9 L32.6 10.6 L31 15 L29.4 10.6 L25 9 L29.4 7.4 Z" fill="#C9A24B"/>
+          </svg>
+          <span style="color:#fff">Driveway&nbsp;<span>Gleam</span></span>
+        </a>
+        <p>Showroom shine, right in your driveway. Verified mobile detailing across Greater Houston.</p>
+      </div>
+      <div>
+        <h4>Service Areas</h4>
+        <ul><li>Inner Loop</li><li>Katy</li><li>Sugar Land</li><li>Cypress</li><li>Spring · The Woodlands</li><li>Pearland</li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="book.html">See Prices</a></li>
+          <li><a href="detailers.html">Detailers</a></li>
+          <li><a href="plan.html">The Gleam Plan</a></li>
+          <li><a href="hosts.html">For Turo Hosts</a></li>
+          <li><a href="join.html">Join as a Detailer</a></li>
+          <li><a href="track.html">Track My Booking</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Good to Know</h4>
+        <ul>
+          <li>Open 7 days · 8 AM – 7 PM</li>
+          <li><a href="index.html#guarantee">Our Guarantee</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="faq.html">Refund &amp; Re-Clean Policy</a></li>
+          <li><a href="faq.html#contact">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__base">
+      <span>© 2026 Driveway Gleam · Houston, Texas</span>
+      <span>Prices locked at booking. Payment held until you approve the shine.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobilebar">
+  <div class="from"><small>Mobile detailing from</small>$99 · at your home</div>
+  <a class="btn btn--gold" href="book.html">Book Now</a>
+</div>
+
+<script>
+var BASE = {essential:99, full:199, premium:299};
+var PKGNAME = {essential:'Essential Shine', full:'Full Gleam', premium:'Premium Gleam'};
+var SIZE = {essential:{car:0, suv:20, xl:30}, full:{car:0, suv:30, xl:50}, premium:{car:0, suv:30, xl:50}};
+var SIZENAME = {car:'Car', suv:'SUV / Truck', xl:'3-Row / XL'};
+var qs = new URLSearchParams(location.search);
+
+function val(name){ var el = document.querySelector('input[name="'+name+'"]:checked'); return el ? el.value : ''; }
+function calcTotal(){
+  var pkg = val('pkg') || 'full', size = val('size') || 'car';
+  var total = BASE[pkg] + SIZE[pkg][size];
+  document.querySelectorAll('.addon').forEach(function(a){ if(a.checked) total += parseInt(a.value,10); });
+  return total;
+}
+function refreshTotals(){
+  var t = calcTotal();
+  document.getElementById('totalAmt2').textContent = '$' + t;
+  document.getElementById('totalAmt4').textContent = '$' + t;
+  document.getElementById('payBtn').textContent = 'Pay $' + t + ' — held safely until you approve the shine';
+}
+document.querySelectorAll('input[name="pkg"], input[name="size"], .addon').forEach(function(el){ el.addEventListener('change', refreshTotals); });
+
+function zipCheck(){
+  var zip = document.getElementById('bZip').value.trim();
+  var m = document.getElementById('zipMsg');
+  if(!/^\d{5}$/.test(zip)){ m.textContent = 'Please enter a 5-digit ZIP code.'; m.style.color = '#B91C1C'; return false; }
+  var p = parseInt(zip.slice(0,3),10);
+  if(p>=770 && p<=775){ m.textContent = 'Yes — we detail in your area.'; m.style.color = '#1F9D63'; return true; }
+  m.textContent = 'We are not in your area yet. Join the waitlist on our FAQ page and we will text you the moment we arrive.';
+  m.style.color = '#9A7B2D'; return false;
+}
+document.getElementById('bZip').addEventListener('change', zipCheck);
+
+function showPanel(n){
+  document.querySelectorAll('.wiz-panel').forEach(function(p){ p.classList.toggle('on', p.dataset.panel == String(n)); });
+  document.querySelectorAll('#stepsBar span').forEach(function(s){ s.classList.toggle('on', s.dataset.bar == String(Math.min(n,4))); });
+  if(n === 4) buildSummary();
+  window.scrollTo({top: document.getElementById('wizForm').offsetTop - 90, behavior:'smooth'});
+}
+function err(id, msg){ var e = document.getElementById(id); if(msg){ e.textContent = msg; e.style.display = 'block'; } else { e.style.display = 'none'; } }
+
+document.querySelectorAll('[data-next]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var to = parseInt(b.dataset.next, 10);
+    if(to === 2){ if(!zipCheck()){ err('err1','Please enter a ZIP code inside our Houston launch area to continue.'); return; } err('err1',''); }
+    if(to === 4){ if(!document.getElementById('bDate').value){ err('err3','Please pick a date for your detail.'); return; } err('err3',''); }
+    showPanel(to);
+  });
+});
+document.querySelectorAll('[data-back]').forEach(function(b){
+  b.addEventListener('click', function(){ showPanel(parseInt(b.dataset.back,10)); });
+});
+
+function chosenAddons(){
+  var list = [];
+  document.querySelectorAll('.addon').forEach(function(a){ if(a.checked) list.push(a.dataset.name + ' (+$' + a.value + ')'); });
+  return list;
+}
+function fmtDate(v){
+  if(!v) return '';
+  var d = new Date(v + 'T12:00:00');
+  return d.toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric', year:'numeric'});
+}
+function summaryRows(){
+  var addons = chosenAddons();
+  return [
+    ['Package', PKGNAME[val('pkg')] + ' — $' + BASE[val('pkg')]],
+    ['Vehicle size', SIZENAME[val('size')] + (SIZE[val('pkg')][val('size')] ? ' (+$' + SIZE[val('pkg')][val('size')] + ')' : ' (included)')],
+    ['Add-ons', addons.length ? addons.join(', ') : 'None'],
+    ['Detailer', val('detailer')],
+    ['When', fmtDate(document.getElementById('bDate').value) + ' · ' + document.getElementById('bWindow').value],
+    ['ZIP', document.getElementById('bZip').value.trim()],
+    ['Total (locked)', '$' + calcTotal()]
+  ];
+}
+function fillDl(id, rows){
+  document.getElementById(id).innerHTML = rows.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('');
+}
+function buildSummary(){ fillDl('sumList', summaryRows()); refreshTotals(); }
+
+// Preselect from links: ?zip= and ?detailer=
+if(qs.get('zip')){ document.getElementById('bZip').value = qs.get('zip'); }
+if(qs.get('detailer')){
+  var key = qs.get('detailer');
+  var radio = document.querySelector('input[name="detailer"][data-key="' + key + '"]');
+  if(radio) radio.checked = true;
+}
+// Default date: tomorrow
+(function(){ var d = new Date(); d.setDate(d.getDate()+1); var iso = d.toISOString().slice(0,10); var el = document.getElementById('bDate'); el.min = iso; el.value = iso; })();
+refreshTotals();
+
+document.getElementById('wizForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var name = document.getElementById('bName').value.trim();
+  var phone = document.getElementById('bPhone').value.trim();
+  var address = document.getElementById('bAddress').value.trim();
+  if(!name || !phone || !address){ err('err4','Please add your name, mobile number, and the address where the car will be.'); return; }
+  err('err4','');
+  var ref = 'DG-' + Math.random().toString(36).slice(2,8).toUpperCase();
+  var booking = {
+    ref: ref,
+    zip: document.getElementById('bZip').value.trim(),
+    size: SIZENAME[val('size')],
+    pkg: PKGNAME[val('pkg')],
+    addons: chosenAddons(),
+    total: calcTotal(),
+    detailer: val('detailer'),
+    date: fmtDate(document.getElementById('bDate').value),
+    window: document.getElementById('bWindow').value,
+    name: name, phone: phone, address: address,
+    concerns: document.getElementById('bConcerns').value.trim(),
+    scent: document.getElementById('bScent').value,
+    status: 0,
+    created: new Date().toISOString()
+  };
+  // Card fields are never read into the booking and never stored.
+  var all = [];
+  try { all = JSON.parse(localStorage.getItem('dg_bookings') || '[]'); } catch(x) { all = []; }
+  all.push(booking);
+  try { localStorage.setItem('dg_bookings', JSON.stringify(all)); } catch(x) {}
+  document.getElementById('confRef').textContent = ref;
+  fillDl('confList', summaryRows().concat([['Name', name], ['Address', address]]));
+  document.getElementById('trackBtn').href = 'track.html?ref=' + ref;
+  showPanel(5);
+});
+</script>
+</body>
+</html>
