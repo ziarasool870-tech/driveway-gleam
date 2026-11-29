@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track My Booking — Driveway Gleam | Houston Mobile Detailing</title>
+<meta name="description" content="Follow your Driveway Gleam booking step by step, see your detailer's photo checklist, and approve the shine when it is done.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap header__in">
+    <a class="logo" href="index.html" aria-label="Driveway Gleam home">
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M6 30 C14 14, 26 8, 35 9" stroke="#C9A24B" stroke-width="3" stroke-linecap="round"/>
+        <path d="M31 3 L32.6 7.4 L37 9 L32.6 10.6 L31 15 L29.4 10.6 L25 9 L29.4 7.4 Z" fill="#C9A24B"/>
+      </svg>
+      <span style="color:#fff">Driveway&nbsp;<span>Gleam</span></span>
+    </a>
+    <nav class="nav">
+      <a href="book.html">See Prices</a>
+      <a href="index.html#how">How It Works</a>
+      <a href="detailers.html">Detailers</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+    <a class="btn btn--gold" href="book.html">Book Now</a>
+  </div>
+</header>
+
+<section class="pagehero">
+  <div class="wrap">
+    <p class="eyebrow">Track My Booking</p>
+    <h1>Your booking, <em>step by step.</em></h1>
+    <p class="lede">Enter the booking reference from your confirmation — it looks like DG-XXXXXX — and follow your detail, approve the shine, or flag a missed spot.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:56px">
+  <div class="wrap">
+    <form id="lookupForm" class="f-row" style="max-width:640px">
+      <input class="f-input" id="refInput" type="text" placeholder="Booking reference — e.g. DG-7K2P9A" style="flex:1;min-width:220px;text-transform:uppercase">
+      <button class="btn btn--dark" type="submit">Find My Booking</button>
+    </form>
+    <div id="savedWrap" style="margin-top:18px"></div>
+    <div class="err" id="lookupErr"></div>
+
+    <div id="result" style="display:none;max-width:820px">
+      <div class="summarybox" style="margin-top:34px"><dl id="bkSummary"></dl></div>
+
+      <div class="timeline" id="timeline"></div>
+
+      <div id="approveBox" style="display:none;margin-top:6px;background:var(--off);border:1px solid var(--line-light);border-radius:14px;padding:26px">
+        <h3 style="font-size:20px">Your photos are ready</h3>
+        <p style="margin-top:10px;font-size:15.5px;color:#33393E">Your detailer has finished and uploaded the photo checklist. Look over the after photos, then approve the shine to release your payment — or flag a missed spot and we return within 48 hours, free.</p>
+        <div class="wiz-nav" style="margin-top:20px">
+          <button type="button" class="btn btn--gold" id="approveBtn">Approve the Shine — Release Payment</button>
+          <button type="button" class="btn btn--line" id="flagBtn">Flag a Missed Spot</button>
+        </div>
+        <p id="approveMsg" style="margin-top:14px;font-size:15px;font-weight:600"></p>
+      </div>
+
+      <div style="margin-top:26px;background:var(--white);border:1.5px dashed #C3C9CD;border-radius:14px;padding:20px 24px">
+        <p style="font-size:14.5px;color:#4A5258"><b style="font-family:var(--font-head);color:var(--ink)">See the steps move:</b> in this website preview, use the button below to advance your booking the way our texts would on the day. On the live service, each step updates automatically as your detailer checks in.</p>
+        <button type="button" class="btn btn--dark" id="advanceBtn" style="margin-top:14px">Advance to Next Step</button>
+      </div>
+    </div>
+
+    <div class="cards2" style="max-width:1000px">
+      <div class="card">
+        <h3>Your guarantees, in plain words</h3>
+        <ul>
+          <li><span class="tick">✓</span>The price you booked is the price you pay — it cannot change on your driveway.</li>
+          <li><span class="tick">✓</span>Your payment stays held until you approve the finished car.</li>
+          <li><span class="tick">✓</span>Late arrival means a $20 credit, applied without you asking.</li>
+          <li><span class="tick">✓</span>If we ever no-show: full refund plus a $25 credit.</li>
+          <li><span class="tick">✓</span>Missed a spot? One photo within 48 hours and we re-clean it free.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Need a change?</h3>
+        <ul>
+          <li><span class="tick">✓</span>Free reschedule up to 12 hours before your slot.</li>
+          <li><span class="tick">✓</span>Inside 12 hours, a late-cancellation fee applies and is shared with your detailer.</li>
+          <li><span class="tick">✓</span>A human answers within 2 hours, 7 days a week — reach us from the contact form on the FAQ page.</li>
+        </ul>
+        <a class="btn btn--dark" href="faq.html#contact" style="margin-top:20px">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot__brand">
+        <a class="logo" href="index.html" aria-label="Driveway Gleam home">
+          <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M6 30 C14 14, 26 8, 35 9" stroke="#C9A24B" stroke-width="3" stroke-linecap="round"/>
+            <path d="M31 3 L32.6 7.4 L37 9 L32.6 10.6 L31 15 L29.4 10.6 L25 9 L29.4 7.4 Z" fill="#C9A24B"/>
+          </svg>
+          <span style="color:#fff">Driveway&nbsp;<span>Gleam</span></span>
+        </a>
+        <p>Showroom shine, right in your driveway. Verified mobile detailing across Greater Houston.</p>
+      </div>
+      <div>
+        <h4>Service Areas</h4>
+        <ul><li>Inner Loop</li><li>Katy</li><li>Sugar Land</li><li>Cypress</li><li>Spring · The Woodlands</li><li>Pearland</li></ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="book.html">See Prices</a></li>
+          <li><a href="detailers.html">Detailers</a></li>
+          <li><a href="plan.html">The Gleam Plan</a></li>
+          <li><a href="hosts.html">For Turo Hosts</a></li>
+          <li><a href="join.html">Join as a Detailer</a></li>
+          <li><a href="track.html">Track My Booking</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Good to Know</h4>
+        <ul>
+          <li>Open 7 days · 8 AM – 7 PM</li>
+          <li><a href="index.html#guarantee">Our Guarantee</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="faq.html">Refund &amp; Re-Clean Policy</a></li>
+          <li><a href="faq.html#contact">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__base">
+      <span>© 2026 Driveway Gleam · Houston, Texas</span>
+      <span>Prices locked at booking. Payment held until you approve the shine.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mobilebar">
+  <div class="from"><small>Mobile detailing from</small>$99 · at your home</div>
+  <a class="btn btn--gold" href="book.html">Book Now</a>
+</div>
+
+<script>
+var STEPS = [
+  {t:'Booked', d:'Your slot is locked in. The day before, you get a text with your detailer\u2019s name and photo.'},
+  {t:'Detailer on the way', d:'Your detailer has checked the full kit and is on the way. You get a live arrival time by text.'},
+  {t:'Working on your car', d:'Before photos are taken and shared with you. Your top concerns are handled first.'},
+  {t:'Photos ready', d:'The job is finished. Your before-and-after photo checklist is ready for your approval.'},
+  {t:'Approved — payment released', d:'You approved the shine. Your held payment is released to your detailer. Thank you.'}
+];
+var current = null;
+
+function loadAll(){ try { return JSON.parse(localStorage.getItem('dg_bookings') || '[]'); } catch(x){ return []; } }
+function saveAll(all){ try { localStorage.setItem('dg_bookings', JSON.stringify(all)); } catch(x){} }
+
+function renderSaved(){
+  var all = loadAll();
+  var wrap = document.getElementById('savedWrap');
+  if(!all.length){ wrap.innerHTML = ''; return; }
+  wrap.innerHTML = '<p style="font-size:15px;color:#4A5258;margin-bottom:10px">Bookings made on this device:</p>' +
+    all.map(function(b){ return '<button type="button" class="btn btn--line" style="margin:0 8px 8px 0;padding:12px 18px" data-ref="' + b.ref + '">' + b.ref + ' — ' + b.pkg + '</button>'; }).join('');
+  wrap.querySelectorAll('[data-ref]').forEach(function(btn){ btn.addEventListener('click', function(){ showBooking(btn.dataset.ref); }); });
+}
+
+function showBooking(ref){
+  var all = loadAll();
+  var bk = null;
+  all.forEach(function(b){ if(b.ref.toUpperCase() === String(ref).toUpperCase()) bk = b; });
+  var errBox = document.getElementById('lookupErr');
+  if(!bk){ errBox.textContent = 'We could not find that reference on this device. Check the letters and try again — your reference is on your confirmation screen.'; errBox.style.display = 'block'; document.getElementById('result').style.display = 'none'; return; }
+  errBox.style.display = 'none';
+  current = bk;
+  document.getElementById('bkSummary').innerHTML = [
+    ['Reference', bk.ref], ['Package', bk.pkg], ['Vehicle', bk.size],
+    ['Add-ons', bk.addons && bk.addons.length ? bk.addons.join(', ') : 'None'],
+    ['Detailer', bk.detailer], ['When', bk.date + ' · ' + bk.window],
+    ['Address', bk.address], ['Total (locked)', '$' + bk.total]
+  ].map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('');
+  renderTimeline();
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('result').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function renderTimeline(){
+  var st = current.status || 0;
+  document.getElementById('timeline').innerHTML = STEPS.map(function(s, i){
+    var cls = i < st ? 'done' : (i === st ? 'now' : '');
+    var mark = i < st ? '✓' : (i + 1);
+    return '<div class="tl-step ' + cls + '"><div class="tl-dot">' + mark + '</div><div><h3>' + s.t + '</h3><p>' + s.d + '</p></div></div>';
+  }).join('');
+  document.getElementById('approveBox').style.display = (st === 3) ? 'block' : 'none';
+  document.getElementById('advanceBtn').style.display = (st >= 3) ? 'none' : 'inline-flex';
+  document.getElementById('approveMsg').textContent = '';
+}
+function persistStatus(){
+  var all = loadAll();
+  all.forEach(function(b){ if(b.ref === current.ref) b.status = current.status; });
+  saveAll(all);
+}
+document.getElementById('advanceBtn').addEventListener('click', function(){
+  if(!current) return;
+  if(current.status < 3){ current.status++; persistStatus(); renderTimeline(); }
+});
+document.getElementById('approveBtn').addEventListener('click', function(){
+  if(!current) return;
+  current.status = 4; persistStatus(); renderTimeline();
+  document.getElementById('approveMsg').textContent = 'Approved. Your payment has been released to ' + current.detailer + '. Thank you for booking with Driveway Gleam.';
+  document.getElementById('approveBox').style.display = 'block';
+});
+document.getElementById('flagBtn').addEventListener('click', function(){
+  document.getElementById('approveMsg').textContent = 'Noted. Send us one photo of the missed spot from the contact form on the FAQ page — we return within 48 hours and re-clean it free.';
+});
+document.getElementById('lookupForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  showBooking(document.getElementById('refInput').value.trim());
+});
+renderSaved();
+var q = new URLSearchParams(location.search).get('ref');
+if(q){ document.getElementById('refInput').value = q; showBooking(q); }
+</script>
+</body>
+</html>
