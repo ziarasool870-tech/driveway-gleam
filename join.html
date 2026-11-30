@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body class="dg-v2">
 
 <header class="header">
   <div class="wrap header__in">
@@ -43,12 +43,14 @@
   <div class="wrap">
     <p class="eyebrow">The Math</p>
     <h2>What you earn on every job</h2>
-    <div style="overflow-x:auto">
+    <div class="earn-wrap">
     <table class="earn">
-      <tr><th>Package</th><th>Client pays</th><th>Platform keeps (20%)</th><th>You keep (80%)</th></tr>
-      <tr><td>Essential Shine</td><td class="amt">$99</td><td class="amt">$19.80</td><td class="amt">$79.20</td></tr>
-      <tr><td>Full Gleam</td><td class="amt">$199</td><td class="amt">$39.80</td><td class="amt">$159.20</td></tr>
-      <tr><td>Premium Gleam</td><td class="amt">$299</td><td class="amt">$59.80</td><td class="amt">$239.20</td></tr>
+      <thead><tr><th>Package</th><th>Client pays</th><th>Platform keeps (20%)</th><th>You keep (80%)</th></tr></thead>
+      <tbody>
+      <tr><td>Essential Shine</td><td class="amt">$99</td><td class="amt">$19.80</td><td class="amt earn-you">$79.20</td></tr>
+      <tr><td>Full Gleam</td><td class="amt">$199</td><td class="amt">$39.80</td><td class="amt earn-you">$159.20</td></tr>
+      <tr><td>Premium Gleam</td><td class="amt">$299</td><td class="amt">$59.80</td><td class="amt earn-you">$239.20</td></tr>
+      </tbody>
     </table>
     </div>
     <p class="pkg-note">Add-ons and vehicle-size amounts are split the same way — you keep 80% of everything the client books. Tips are offered in the app after approval and are 100% yours. Prices are the standard platform prices on every profile; nobody wins work by undercutting, and nobody changes a price on a driveway.</p>
@@ -82,7 +84,7 @@
       </div>
     </div>
 
-    <form class="wizard" id="joinForm" style="box-shadow:0 24px 50px rgba(14,17,19,.10);border:1px solid var(--line-light)">
+    <form class="formpanel" id="joinForm" style="margin-top:56px">
       <p class="eyebrow">Apply</p>
       <h3 style="font-size:24px">Detailer application</h3>
       <div class="formgrid" style="margin-top:10px">
