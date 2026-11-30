@@ -12,7 +12,37 @@
   function save(ref, msgs){
     try { localStorage.setItem(key(ref), JSON.stringify(msgs)); } catch(x){}
   }
+  /* Anti-leakage filter: contact details (phone / email) in a client or
+     worker message are NOT sent. The sender gets one plain, non-punitive
+     warning (pages listen for 'dg-chat-blocked'), and the attempt is
+     counted on the booking, where the automatic checks can show it.
+     System messages are never filtered. */
+  function looksLikeContact(text){
+    var t = String(text || '');
+    if(/[\w.+-]+@[\w-]+\.[\w.]{2,}/.test(t)) return true;
+    var runs = t.match(/[+\d][\d\s.\-()]{5,}\d/g) || [];
+    for(var i = 0; i < runs.length; i++){
+      if(runs[i].replace(/\D/g, '').length >= 7) return true;
+    }
+    return false;
+  }
+  function noteBlocked(ref){
+    try {
+      var all = JSON.parse(localStorage.getItem('dg_bookings') || '[]');
+      all.forEach(function(b){
+        if(String(b.ref).toUpperCase() === String(ref).toUpperCase()) b.leakAttempts = (b.leakAttempts || 0) + 1;
+      });
+      localStorage.setItem('dg_bookings', JSON.stringify(all));
+    } catch(x){}
+    try {
+      document.dispatchEvent(new CustomEvent('dg-chat-blocked', {detail:{ref: ref}}));
+    } catch(x){}
+  }
   function add(ref, from, text){
+    if((from === 'client' || from === 'worker') && looksLikeContact(text)){
+      noteBlocked(ref);
+      return null;
+    }
     var msgs = load(ref);
     msgs.push({from: from, text: text, ts: Date.now()});
     save(ref, msgs);
@@ -47,5 +77,5 @@
     }).join('');
     requestAnimationFrame(function(){ el.scrollTop = el.scrollHeight; });
   }
-  window.DGChat = { key: key, load: load, save: save, add: add, render: render, esc: esc };
+  window.DGChat = { key: key, load: load, save: save, add: add, render: render, esc: esc, looksLikeContact: looksLikeContact };
 })();
