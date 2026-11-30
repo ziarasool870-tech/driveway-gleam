@@ -53,7 +53,7 @@
 
       <div class="track-card">
         <div class="track-card__ref"><span class="lbl">Booking</span><span class="ref" id="wRef">DG-000000</span></div>
-        <div class="summarybox"><dl id="wSummary"></dl></div>
+        <div id="wCard"></div>
       </div>
 
       <div class="job-panel">
@@ -136,8 +136,8 @@
 </div>
 
 <script src="assets/chat.js"></script>
+<script src="assets/booking-card.js"></script>
 <script>
-var STAGES = ['Booked','Detailer assigned','On the way','Detailing in progress','After-photos ready','You approve','Done — payment released'];
 var current = null, chatRef = null;
 var CHAT_EMPTY_WORKER = '<b>Say hello to your client.</b><p>Your client sees messages here on their booking page.</p>';
 
@@ -156,19 +156,23 @@ function renderSaved(){
 }
 
 function renderSummary(){
-  var bk = current;
-  var st = bk.status || 0;
-  document.getElementById('wSummary').innerHTML = [
-    ['Package', DGChat.esc(bk.pkg)],
-    ['Vehicle', DGChat.esc(bk.size)],
-    ['Add-ons', bk.addons && bk.addons.length ? DGChat.esc(bk.addons.join(', ')) : 'None'],
-    ['When', DGChat.esc(bk.date) + ' · ' + DGChat.esc(bk.window)],
-    ['Address', DGChat.esc(bk.address)],
-    ['Client', DGChat.esc(bk.name)],
-    ['Total (locked)', '$' + bk.total],
-    ['Your pay (80%)', pay80(bk.total), 'pay'],
-    ['Job status', '<span class="status-pill">' + STAGES[st] + '</span>']
-  ].map(function(r){ return '<dt>' + r[0] + '</dt><dd' + (r[2] ? ' class="' + r[2] + '"' : '') + '>' + r[1] + '</dd>'; }).join('');
+  document.getElementById('wCard').innerHTML = DGCard.html(current, {worker:true});
+  renderJobState();
+}
+function renderJobState(){
+  var msg = document.getElementById('wActionMsg');
+  var btns = document.querySelectorAll('.job-actions [data-msg]');
+  if(current.cancelled){
+    btns.forEach(function(b){ b.disabled = true; b.style.opacity = '.45'; b.style.pointerEvents = 'none'; });
+    msg.style.color = '#B91C1C';
+    msg.textContent = 'This booking was cancelled by the client — no check-ins needed.';
+  } else if((current.status || 0) >= 6){
+    btns.forEach(function(b){ b.disabled = true; b.style.opacity = '.45'; b.style.pointerEvents = 'none'; });
+    msg.style.color = '#14532D';
+    msg.textContent = 'Job complete — payment released.';
+  } else {
+    btns.forEach(function(b){ b.disabled = false; b.style.opacity = ''; b.style.pointerEvents = ''; });
+  }
 }
 
 function renderChat(anim){
@@ -235,7 +239,7 @@ window.addEventListener('storage', function(e){
   if(!current) return;
   if(e.key === 'dg_bookings'){
     var all = loadAll();
-    all.forEach(function(b){ if(b.ref === current.ref) current.status = b.status; });
+    all.forEach(function(b){ if(b.ref === current.ref) current = b; });
     renderSummary();
   }
   if(chatRef && e.key === DGChat.key(chatRef)) renderChat(false);
