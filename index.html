@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body class="dg-v2">
 
 <!-- ================= HEADER ================= -->
 <header class="header">
@@ -187,6 +187,10 @@
             <span>Own water and power on board</span>
             <span>First 3 jobs platform-reviewed, photo by photo</span>
           </div>
+          <div class="det__chips">
+            <span class="statchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Katy · Cypress</span>
+            <span class="statchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>English · Spanish</span>
+          </div>
           <a class="btn btn--dark btn--block" href="book.html?detailer=maya">Book Maya</a>
         </div>
       </article>
@@ -204,6 +208,10 @@
             <span>Own water and power on board</span>
             <span>First 3 jobs platform-reviewed, photo by photo</span>
           </div>
+          <div class="det__chips">
+            <span class="statchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Sugar Land · Pearland</span>
+            <span class="statchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10 15.3 15.3 0 0 1 4-10z"/></svg>English</span>
+          </div>
           <a class="btn btn--dark btn--block" href="book.html?detailer=andre">Book Andre</a>
         </div>
       </article>
@@ -220,6 +228,10 @@
             <span>Areas: Spring · The Woodlands · Humble</span>
             <span>Own water and power on board</span>
             <span>First 3 jobs platform-reviewed, photo by photo</span>
+          </div>
+          <div class="det__chips">
+            <span class="statchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Spring · The Woodlands</span>
+            <span class="statchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10 15.3 15.3 0 0 1 4-10z"/></svg>English · Spanish</span>
           </div>
           <a class="btn btn--dark btn--block" href="book.html?detailer=luis">Book Luis</a>
         </div>
@@ -488,6 +500,45 @@ document.getElementById('zipForm').addEventListener('submit', function(){
     var p = parseInt(z.slice(0,3),10);
     if(p>=770 && p<=775){ window.location.href = 'book.html?zip=' + encodeURIComponent(z); }
   }
+});
+</script>
+<script>
+// Smooth FAQ accordion (progressive enhancement — native details behaviour remains the fallback)
+document.querySelectorAll('.faq details').forEach(function(d){
+  var summary = d.querySelector('summary');
+  var body = d.querySelector('p');
+  if(!summary || !body) return;
+  summary.addEventListener('click', function(e){
+    e.preventDefault();
+    if(d.dataset.anim) return;
+    if(d.open){
+      d.dataset.anim = '1';
+      body.style.overflow = 'hidden';
+      body.style.height = body.scrollHeight + 'px';
+      requestAnimationFrame(function(){
+        body.style.transition = 'height .28s ease, opacity .28s ease';
+        body.style.height = '0px';
+        body.style.opacity = '0';
+      });
+      setTimeout(function(){
+        d.open = false;
+        body.style.cssText = '';
+        delete d.dataset.anim;
+      }, 290);
+    } else {
+      d.open = true;
+      var target = body.scrollHeight;
+      body.style.overflow = 'hidden';
+      body.style.height = '0px';
+      body.style.opacity = '0';
+      requestAnimationFrame(function(){
+        body.style.transition = 'height .3s ease, opacity .3s ease';
+        body.style.height = target + 'px';
+        body.style.opacity = '1';
+      });
+      setTimeout(function(){ body.style.cssText = ''; }, 310);
+    }
+  });
 });
 </script>
 </body>
