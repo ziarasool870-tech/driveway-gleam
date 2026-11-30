@@ -37,6 +37,9 @@
       return;
     }
     el.innerHTML = msgs.map(function(m, i){
+      if(m.from === 'system'){
+        return '<div class="msg msg--sys"><div class="msg__b">' + esc(m.text) + '</div></div>';
+      }
       var side = (m.from === me) ? 'me' : 'them';
       var fresh = (opts.animateLast && i === msgs.length - 1) ? ' msg--new' : '';
       return '<div class="msg msg--' + side + fresh + '"><div class="msg__b">' + esc(m.text) +
