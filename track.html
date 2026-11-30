@@ -56,6 +56,28 @@
 
       <div class="timeline" id="timeline"></div>
 
+      <div class="chat-panel" id="chatPanel">
+        <div class="chat-top">
+          <h3 class="chat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Message your detailer</h3>
+          <div class="chat-head" id="chatHead"></div>
+          <p class="chat-privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg><span>Your number stays hidden — all messages stay on Driveway Gleam.</span></p>
+        </div>
+        <div class="chat-thread" id="chatThread" aria-live="polite"></div>
+        <div class="chat-bottom">
+          <div class="chat-chips">
+            <button type="button" class="chat-chip" data-chip="Hi! When will you arrive?">Hi! When will you arrive?</button>
+            <button type="button" class="chat-chip" data-chip="I'm home — the car is in the driveway">I'm home — the car is in the driveway</button>
+            <button type="button" class="chat-chip" data-chip="Please check the seats again">Please check the seats again</button>
+          </div>
+          <div class="chat-note" id="chatNote">Photo sharing turns on with live chat at launch — for now, a quick description here works great.</div>
+          <form class="chat-form" id="chatForm">
+            <button type="button" class="chat-attach" id="chatAttach" aria-label="Attach a photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></button>
+            <input class="f-input chat-input" id="chatInput" type="text" placeholder="Message your detailer…" autocomplete="off" maxlength="500">
+            <button type="submit" class="btn btn--gold chat-send">Send</button>
+          </form>
+        </div>
+      </div>
+
       <div id="approveBox" class="approve-panel" style="display:none">
         <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Your photos are ready</h3>
         <p style="margin-top:10px;font-size:15.5px;color:#33393E">Your detailer has finished and uploaded the photo checklist. Look over the after photos, then approve the shine to release your payment — or flag a missed spot and we return within 48 hours, free.</p>
@@ -125,6 +147,7 @@
           <li><a href="hosts.html">For Turo Hosts</a></li>
           <li><a href="join.html">Join as a Detailer</a></li>
           <li><a href="track.html">Track My Booking</a></li>
+          <li><a href="worker.html">Detailer View</a></li>
         </ul>
       </div>
       <div>
@@ -150,6 +173,7 @@
   <a class="btn btn--gold" href="book.html">Book Now</a>
 </div>
 
+<script src="assets/chat.js"></script>
 <script>
 var ICO = {
   cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>',
@@ -214,6 +238,7 @@ function showBooking(ref){
     ['Address', bk.address], ['Total (locked)', '$' + bk.total]
   ].map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('');
   renderTimeline();
+  initChat(bk);
   document.getElementById('result').style.display = 'block';
   document.getElementById('result').scrollIntoView({behavior:'smooth', block:'start'});
 }
@@ -254,6 +279,59 @@ document.getElementById('flagBtn').addEventListener('click', function(){
 document.getElementById('lookupForm').addEventListener('submit', function(e){
   e.preventDefault();
   showBooking(document.getElementById('refInput').value.trim());
+});
+
+/* ---------- Chat (v5) — same thread the detailer sees in worker.html ---------- */
+var chatRef = null;
+var CHAT_EMPTY_CLIENT = '<b>Say hi to your detailer.</b><p>Your detailer sees messages here as soon as they open their view.</p>';
+function chatHeadHTML(bk){
+  var d = DET[bk.detailer];
+  if(d){
+    return '<img src="https://images.pexels.com/photos/' + d.img + '/pexels-photo-' + d.img + '.jpeg?auto=compress&cs=tinysrgb&w=400" alt="' + bk.detailer + ', your Driveway Gleam detailer" loading="lazy"><span><b>' + bk.detailer + '</b> · ✓ ID Verified<small>Your detailer</small></span>';
+  }
+  return '<span class="detmini__ph">' + LOGO_MINI + '</span><span><b>Driveway Gleam support</b><small>We reply here</small></span>';
+}
+function renderChat(anim){
+  if(!chatRef) return;
+  DGChat.render(document.getElementById('chatThread'), DGChat.load(chatRef), 'client', {animateLast: !!anim, emptyHTML: CHAT_EMPTY_CLIENT});
+}
+function initChat(bk){
+  chatRef = bk.ref;
+  document.getElementById('chatHead').innerHTML = chatHeadHTML(bk);
+  document.getElementById('chatNote').classList.remove('show');
+  renderChat(false);
+}
+function sendChat(text){
+  text = (text || '').trim();
+  if(!text || !chatRef) return;
+  DGChat.add(chatRef, 'client', text);
+  renderChat(true);
+}
+document.getElementById('chatForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var inp = document.getElementById('chatInput');
+  sendChat(inp.value);
+  inp.value = '';
+  inp.focus();
+});
+document.querySelectorAll('#chatPanel .chat-chip').forEach(function(chip){
+  chip.addEventListener('click', function(){ sendChat(chip.dataset.chip); });
+});
+document.getElementById('chatAttach').addEventListener('click', function(){
+  var note = document.getElementById('chatNote');
+  note.classList.add('show');
+  clearTimeout(note._t);
+  note._t = setTimeout(function(){ note.classList.remove('show'); }, 6000);
+});
+/* If the detailer view is open in another tab on this device, stay in sync. */
+window.addEventListener('storage', function(e){
+  if(!current) return;
+  if(e.key === 'dg_bookings'){
+    var all = loadAll();
+    all.forEach(function(b){ if(b.ref === current.ref) current.status = b.status; });
+    renderTimeline();
+  }
+  if(chatRef && e.key === DGChat.key(chatRef)) renderChat(false);
 });
 renderSaved();
 var q = new URLSearchParams(location.search).get('ref');
