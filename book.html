@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body class="dg-v2 bookpage">
 
 <header class="header">
   <div class="wrap header__in">
@@ -42,137 +42,182 @@
 <section class="section section--dark" style="padding-top:56px">
   <div class="wrap">
     <form class="wizard" id="wizForm" novalidate>
-      <div class="stepsbar" id="stepsBar">
-        <span data-bar="1" class="on">Step 1 of 4 — Your ZIP and car size</span>
-        <span data-bar="2">Step 2 of 4 — Pick a package</span>
-        <span data-bar="3">Step 3 of 4 — Pick a detailer and time</span>
-        <span data-bar="4">Step 4 of 4 — Pay and confirm</span>
-      </div>
+      <div class="wiz-layout">
+        <div class="wiz-main">
+          <div class="rail" id="stepsBar" aria-hidden="true">
+            <div class="rail__step now" data-bar="1"><div class="rail__dot">1</div><span>ZIP &amp; Car Size</span></div>
+            <div class="rail__line"></div>
+            <div class="rail__step" data-bar="2"><div class="rail__dot">2</div><span>Package</span></div>
+            <div class="rail__line"></div>
+            <div class="rail__step" data-bar="3"><div class="rail__dot">3</div><span>Detailer &amp; Time</span></div>
+            <div class="rail__line"></div>
+            <div class="rail__step" data-bar="4"><div class="rail__dot">4</div><span>Pay &amp; Confirm</span></div>
+          </div>
 
-      <!-- STEP 1 -->
-      <div class="wiz-panel on" data-panel="1">
-        <label class="f-label" for="bZip">Your ZIP code</label>
-        <input class="f-input" id="bZip" type="text" inputmode="numeric" maxlength="5" placeholder="e.g. 77002" autocomplete="postal-code">
-        <p class="zipmsg" id="zipMsg" role="status" style="color:#4A5258"></p>
-        <span class="f-label">Vehicle size</span>
-        <div class="f-row" id="sizeRow">
-          <span class="chip"><input type="radio" name="size" value="car" checked><label>Car<small>Package price as shown</small></label></span>
-          <span class="chip"><input type="radio" name="size" value="suv"><label>SUV / Truck<small>Size grid applies</small></label></span>
-          <span class="chip"><input type="radio" name="size" value="xl"><label>3-Row / XL<small>Size grid applies</small></label></span>
-        </div>
-        <p class="pkg-note" style="margin-top:20px">One simple size grid: SUV / Truck adds $30 to Full and Premium ($20 to Essential); 3-Row / XL adds $50 to Full and Premium ($30 to Essential). That grid is the only adjustment — ever.</p>
-        <div class="err" id="err1"></div>
-        <div class="wiz-nav"><button type="button" class="btn btn--gold" data-next="2">Next — Pick a Package</button></div>
-      </div>
+          <!-- STEP 1 -->
+          <div class="wiz-panel on" data-panel="1">
+            <h3 style="font-size:22px;margin-bottom:4px">Step 1 of 4 — Your ZIP and car size</h3>
+            <label class="f-label" for="bZip">Your ZIP code</label>
+            <input class="f-input" id="bZip" type="text" inputmode="numeric" maxlength="5" placeholder="e.g. 77002" autocomplete="postal-code">
+            <p class="zipmsg" id="zipMsg" role="status" style="color:#4A5258"></p>
+            <span class="f-label">Vehicle size</span>
+            <div class="optcards" id="sizeRow">
+              <label class="optcard"><input type="radio" name="size" value="car" checked><span class="optcard__card"><span class="optcard__t">Car</span><span class="optcard__s">Package price as shown</span></span></label>
+              <label class="optcard"><input type="radio" name="size" value="suv"><span class="optcard__card"><span class="optcard__t">SUV / Truck</span><span class="optcard__s">Size grid applies</span></span></label>
+              <label class="optcard"><input type="radio" name="size" value="xl"><span class="optcard__card"><span class="optcard__t">3-Row / XL</span><span class="optcard__s">Size grid applies</span></span></label>
+            </div>
+            <p class="pkg-note" style="margin-top:20px">One simple size grid: SUV / Truck adds $30 to Full and Premium ($20 to Essential); 3-Row / XL adds $50 to Full and Premium ($30 to Essential). That grid is the only adjustment — ever.</p>
+            <div class="err" id="err1"></div>
+            <div class="wiz-nav"><button type="button" class="btn btn--gold" data-next="2">Next — Pick a Package</button></div>
+          </div>
 
-      <!-- STEP 2 -->
-      <div class="wiz-panel" data-panel="2">
-        <span class="f-label">Package</span>
-        <div class="f-row" id="pkgRow">
-          <span class="chip"><input type="radio" name="pkg" value="essential"><label>Essential Shine<small>$99 · about 1 hour</small></label></span>
-          <span class="chip"><input type="radio" name="pkg" value="full" checked><label>Full Gleam ★ Most Popular<small>$199 · about 2–3 hours</small></label></span>
-          <span class="chip"><input type="radio" name="pkg" value="premium"><label>Premium Gleam<small>$299 · about 3–4 hours</small></label></span>
-        </div>
-        <span class="f-label">Add-ons — fixed prices, approved by you now</span>
-        <div class="addons" id="addonList">
-          <label><input type="checkbox" class="addon" value="49" data-name="Pet hair removal">Pet hair removal <span class="ap">+$49</span></label>
-          <label><input type="checkbox" class="addon" value="39" data-name="Seat shampoo (per row)">Seat shampoo (per row) <span class="ap">+$39</span></label>
-          <label><input type="checkbox" class="addon" value="59" data-name="Carpet extraction upgrade">Carpet extraction upgrade <span class="ap">+$59</span></label>
-          <label><input type="checkbox" class="addon" value="79" data-name="Ceramic spray upgrade">Ceramic spray upgrade <span class="ap">+$79</span></label>
-          <label><input type="checkbox" class="addon" value="69" data-name="Headlight restoration (pair)">Headlight restoration (pair) <span class="ap">+$69</span></label>
-          <label><input type="checkbox" class="addon" value="49" data-name="Engine bay detail upgrade">Engine bay detail upgrade <span class="ap">+$49</span></label>
-          <label><input type="checkbox" class="addon" value="39" data-name="Odour bomb treatment">Odour bomb treatment <span class="ap">+$39</span></label>
-          <label><input type="checkbox" class="addon" value="25" data-name="Child seat deep clean">Child seat deep clean <span class="ap">+$25</span></label>
-        </div>
-        <div class="totalrow"><span class="t">Total — locked at this price</span><span class="amt" id="totalAmt2">$199</span></div>
-        <div class="wiz-nav">
-          <button type="button" class="btn btn--line" data-back="1">Back</button>
-          <button type="button" class="btn btn--gold" data-next="3">Next — Detailer and Time</button>
-        </div>
-      </div>
+          <!-- STEP 2 -->
+          <div class="wiz-panel" data-panel="2">
+            <h3 style="font-size:22px;margin-bottom:4px">Step 2 of 4 — Pick a package</h3>
+            <span class="f-label">Package</span>
+            <div class="pkgpick-grid" id="pkgRow">
+              <label class="pkgpick"><input type="radio" name="pkg" value="essential"><span class="pkgpick__check">✓</span><span class="pkgpick__card"><span class="pkgpick__name">Essential Shine</span><span class="pkgpick__price">$99</span><span class="pkgpick__meta">About 1 hour</span></span></label>
+              <label class="pkgpick"><input type="radio" name="pkg" value="full" checked><span class="pkgpick__badge">★ Most Popular</span><span class="pkgpick__check">✓</span><span class="pkgpick__card"><span class="pkgpick__name">Full Gleam</span><span class="pkgpick__price">$199</span><span class="pkgpick__meta">About 2–3 hours</span></span></label>
+              <label class="pkgpick"><input type="radio" name="pkg" value="premium"><span class="pkgpick__check">✓</span><span class="pkgpick__card"><span class="pkgpick__name">Premium Gleam</span><span class="pkgpick__price">$299</span><span class="pkgpick__meta">About 3–4 hours</span></span></label>
+            </div>
+            <span class="f-label">Add-ons — fixed prices, approved by you now</span>
+            <div class="addons" id="addonList">
+              <label><input type="checkbox" class="addon" value="49" data-name="Pet hair removal">Pet hair removal <span class="ap">+$49</span></label>
+              <label><input type="checkbox" class="addon" value="39" data-name="Seat shampoo (per row)">Seat shampoo (per row) <span class="ap">+$39</span></label>
+              <label><input type="checkbox" class="addon" value="59" data-name="Carpet extraction upgrade">Carpet extraction upgrade <span class="ap">+$59</span></label>
+              <label><input type="checkbox" class="addon" value="79" data-name="Ceramic spray upgrade">Ceramic spray upgrade <span class="ap">+$79</span></label>
+              <label><input type="checkbox" class="addon" value="69" data-name="Headlight restoration (pair)">Headlight restoration (pair) <span class="ap">+$69</span></label>
+              <label><input type="checkbox" class="addon" value="49" data-name="Engine bay detail upgrade">Engine bay detail upgrade <span class="ap">+$49</span></label>
+              <label><input type="checkbox" class="addon" value="39" data-name="Odour bomb treatment">Odour bomb treatment <span class="ap">+$39</span></label>
+              <label><input type="checkbox" class="addon" value="25" data-name="Child seat deep clean">Child seat deep clean <span class="ap">+$25</span></label>
+            </div>
+            <div class="totalrow"><span class="t">Total — locked at this price</span><span class="amt" id="totalAmt2">$199</span></div>
+            <div class="wiz-nav">
+              <button type="button" class="btn btn--line" data-back="1">Back</button>
+              <button type="button" class="btn btn--gold" data-next="3">Next — Detailer and Time</button>
+            </div>
+          </div>
 
-      <!-- STEP 3 -->
-      <div class="wiz-panel" data-panel="3">
-        <span class="f-label">Your detailer</span>
-        <div class="f-row" id="detRow">
-          <span class="chip"><input type="radio" name="detailer" value="First available verified detailer" checked><label>First available<small>Fastest slot, verified either way</small></label></span>
-          <span class="chip"><input type="radio" name="detailer" value="Maya" data-key="maya"><label>Maya<small>Katy · Cypress · Energy Corridor</small></label></span>
-          <span class="chip"><input type="radio" name="detailer" value="Andre" data-key="andre"><label>Andre<small>Sugar Land · Missouri City · Pearland</small></label></span>
-          <span class="chip"><input type="radio" name="detailer" value="Luis" data-key="luis"><label>Luis<small>Spring · The Woodlands · Humble</small></label></span>
-        </div>
-        <span class="f-label">Date and arrival window</span>
-        <div class="f-row">
-          <input class="f-input" type="date" id="bDate" style="flex:1;min-width:200px">
-          <select class="f-select" id="bWindow" style="flex:1;min-width:200px">
-            <option>8:00–9:30 AM window</option>
-            <option>11:00 AM–12:30 PM window</option>
-            <option>2:00–3:30 PM window</option>
-            <option>4:00–5:30 PM window</option>
-          </select>
-        </div>
-        <p class="pkg-note" style="margin-top:16px">You get a 90-minute arrival window, in writing. Your detailer texts you the day before, and again when they are on the way. Late arrival means a $20 credit — automatically.</p>
-        <div class="err" id="err3"></div>
-        <div class="wiz-nav">
-          <button type="button" class="btn btn--line" data-back="2">Back</button>
-          <button type="button" class="btn btn--gold" data-next="4">Next — Pay and Confirm</button>
-        </div>
-      </div>
+          <!-- STEP 3 -->
+          <div class="wiz-panel" data-panel="3">
+            <h3 style="font-size:22px;margin-bottom:4px">Step 3 of 4 — Pick a detailer and time</h3>
+            <span class="f-label">Your detailer</span>
+            <div class="detpick-grid" id="detRow">
+              <label class="detpick"><input type="radio" name="detailer" value="First available verified detailer" checked><span class="detpick__check">✓</span><span class="detpick__card"><span class="detpick__img" style="background:linear-gradient(150deg,#262C31,#0E1113);display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M6 30 C14 14, 26 8, 35 9" stroke="#C9A24B" stroke-width="3" stroke-linecap="round"/><path d="M31 3 L32.6 7.4 L37 9 L32.6 10.6 L31 15 L29.4 10.6 L25 9 L29.4 7.4 Z" fill="#C9A24B"/></svg></span><span><span class="detpick__name">First available</span><span class="detpick__area">Fastest slot, verified either way</span></span></span></label>
+              <label class="detpick"><input type="radio" name="detailer" value="Maya" data-key="maya"><span class="detpick__check">✓</span><span class="detpick__card"><span class="detpick__img"><img src="https://images.pexels.com/photos/6872144/pexels-photo-6872144.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Maya, a Driveway Gleam founding detailer"></span><span><span class="detpick__name">Maya <span class="vbadge vbadge--sm">✓ ID Verified</span></span><span class="detpick__area">Katy · Cypress · Energy Corridor</span></span></span></label>
+              <label class="detpick"><input type="radio" name="detailer" value="Andre" data-key="andre"><span class="detpick__check">✓</span><span class="detpick__card"><span class="detpick__img"><img src="https://images.pexels.com/photos/6872176/pexels-photo-6872176.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Andre, a Driveway Gleam founding detailer"></span><span><span class="detpick__name">Andre <span class="vbadge vbadge--sm">✓ ID Verified</span></span><span class="detpick__area">Sugar Land · Missouri City · Pearland</span></span></span></label>
+              <label class="detpick"><input type="radio" name="detailer" value="Luis" data-key="luis"><span class="detpick__check">✓</span><span class="detpick__card"><span class="detpick__img"><img src="https://images.pexels.com/photos/31390691/pexels-photo-31390691.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Luis, a Driveway Gleam founding detailer"></span><span><span class="detpick__name">Luis <span class="vbadge vbadge--sm">✓ ID Verified</span></span><span class="detpick__area">Spring · The Woodlands · Humble</span></span></span></label>
+            </div>
+            <span class="f-label">Date and arrival window</span>
+            <div class="f-row">
+              <input class="f-input" type="date" id="bDate" style="flex:1;min-width:200px">
+              <select class="f-select" id="bWindow" style="flex:1;min-width:200px">
+                <option>8:00–9:30 AM window</option>
+                <option>11:00 AM–12:30 PM window</option>
+                <option>2:00–3:30 PM window</option>
+                <option>4:00–5:30 PM window</option>
+              </select>
+            </div>
+            <p class="pkg-note" style="margin-top:16px">You get a 90-minute arrival window, in writing. Your detailer texts you the day before, and again when they are on the way. Late arrival means a $20 credit — automatically.</p>
+            <div class="err" id="err3"></div>
+            <div class="wiz-nav">
+              <button type="button" class="btn btn--line" data-back="2">Back</button>
+              <button type="button" class="btn btn--gold" data-next="4">Next — Pay and Confirm</button>
+            </div>
+          </div>
 
-      <!-- STEP 4 -->
-      <div class="wiz-panel" data-panel="4">
-        <span class="f-label">Your booking</span>
-        <div class="summarybox"><dl id="sumList"></dl></div>
-        <span class="f-label">Your details</span>
-        <div class="f-row">
-          <input class="f-input" type="text" id="bName" placeholder="Full name" style="flex:1;min-width:200px" autocomplete="name">
-          <input class="f-input" type="tel" id="bPhone" placeholder="Mobile number for job-day texts" style="flex:1;min-width:200px" autocomplete="tel">
-        </div>
-        <input class="f-input" type="text" id="bAddress" placeholder="Street address — where the car will be" style="margin-top:10px" autocomplete="street-address">
-        <input class="f-input" type="text" id="bConcerns" placeholder="What bothers you most about your car right now? (up to 3 things — handled first)" style="margin-top:10px">
-        <div class="f-row" style="margin-top:10px;align-items:center">
-          <label for="bScent" style="font-family:var(--font-head);font-weight:700;font-size:15px">Finishing scent:</label>
-          <select class="f-select" id="bScent" style="flex:1;min-width:200px">
-            <option>Unscented (recommended)</option>
-            <option>Light Fresh</option>
-            <option>New Car</option>
-          </select>
-        </div>
-        <span class="f-label">Payment — held safely until you approve the shine</span>
-        <input class="f-input" type="text" id="cardNum" inputmode="numeric" autocomplete="off" placeholder="Card number" maxlength="23">
-        <div class="f-row" style="margin-top:10px">
-          <input class="f-input" type="text" id="cardExp" inputmode="numeric" autocomplete="off" placeholder="Expiry (MM / YY)" maxlength="9" style="flex:1;min-width:140px">
-          <input class="f-input" type="text" id="cardCvc" inputmode="numeric" autocomplete="off" placeholder="CVC" maxlength="4" style="flex:1;min-width:120px">
-          <input class="f-input" type="text" id="cardName" autocomplete="off" placeholder="Name on card" style="flex:2;min-width:180px">
-        </div>
-        <div class="totalrow"><span class="t">Total — locked at this price</span><span class="amt" id="totalAmt4">$199</span></div>
-        <p class="heldline">Your card places a hold for this amount. The payment is released to your detailer only after you approve the finished car — or automatically 24 hours after completion. The 48-Hour Re-Clean Promise applies either way.</p>
-        <div class="err" id="err4"></div>
-        <div class="wiz-nav">
-          <button type="button" class="btn btn--line" data-back="3">Back</button>
-          <button type="submit" class="btn btn--gold" id="payBtn">Pay $199 — held safely until you approve the shine</button>
-        </div>
-      </div>
+          <!-- STEP 4 -->
+          <div class="wiz-panel" data-panel="4">
+            <h3 style="font-size:22px;margin-bottom:4px">Step 4 of 4 — Pay and confirm</h3>
+            <span class="f-label">Your booking</span>
+            <div class="summarybox"><dl id="sumList"></dl></div>
+            <span class="f-label">Your details</span>
+            <div class="f-row">
+              <input class="f-input" type="text" id="bName" placeholder="Full name" style="flex:1;min-width:200px" autocomplete="name">
+              <input class="f-input" type="tel" id="bPhone" placeholder="Mobile number for job-day texts" style="flex:1;min-width:200px" autocomplete="tel">
+            </div>
+            <input class="f-input" type="text" id="bAddress" placeholder="Street address — where the car will be" style="margin-top:10px" autocomplete="street-address">
+            <input class="f-input" type="text" id="bConcerns" placeholder="What bothers you most about your car right now? (up to 3 things — handled first)" style="margin-top:10px">
+            <div class="f-row" style="margin-top:10px;align-items:center">
+              <label for="bScent" style="font-family:var(--font-head);font-weight:700;font-size:15px">Finishing scent:</label>
+              <select class="f-select" id="bScent" style="flex:1;min-width:200px">
+                <option>Unscented (recommended)</option>
+                <option>Light Fresh</option>
+                <option>New Car</option>
+              </select>
+            </div>
+            <span class="f-label">Payment — held safely until you approve the shine</span>
+            <div class="paycard" aria-hidden="true">
+              <div class="paycard__top">
+                <svg class="paycard__chip" viewBox="0 0 44 32" fill="none" aria-hidden="true"><rect x="1" y="1" width="42" height="30" rx="6" fill="#C9A24B"/><path d="M1 11h13M1 21h13M43 11H30M43 21H30M14 1v30M30 1v30" stroke="#0E1113" stroke-width="1.6" opacity=".45"/></svg>
+                <span class="paycard__brand">Driveway <span>Gleam</span></span>
+              </div>
+              <p class="paycard__num" id="pcNum">•••• •••• •••• ••••</p>
+              <div class="paycard__row">
+                <span>Card holder<b id="pcName">Your name</b></span>
+                <span>Expires<b id="pcExp">MM / YY</b></span>
+                <span>Status<b>Held safely</b></span>
+              </div>
+            </div>
+            <input class="f-input" type="text" id="cardNum" inputmode="numeric" autocomplete="off" placeholder="Card number" maxlength="23">
+            <div class="f-row" style="margin-top:10px">
+              <input class="f-input" type="text" id="cardExp" inputmode="numeric" autocomplete="off" placeholder="Expiry (MM / YY)" maxlength="9" style="flex:1;min-width:140px">
+              <input class="f-input" type="text" id="cardCvc" inputmode="numeric" autocomplete="off" placeholder="CVC" maxlength="4" style="flex:1;min-width:120px">
+              <input class="f-input" type="text" id="cardName" autocomplete="off" placeholder="Name on card" style="flex:2;min-width:180px">
+            </div>
+            <div class="shieldrow">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
+              <p><b>Held safely until you approve the shine.</b> Your card places a hold — the payment is released to your detailer only after you approve the finished car, or automatically 24 hours after completion.</p>
+            </div>
+            <div class="totalrow"><span class="t">Total — locked at this price</span><span class="amt" id="totalAmt4">$199</span></div>
+            <p class="heldline">Your card places a hold for this amount. The payment is released to your detailer only after you approve the finished car — or automatically 24 hours after completion. The 48-Hour Re-Clean Promise applies either way.</p>
+            <div class="err" id="err4"></div>
+            <div class="wiz-nav">
+              <button type="button" class="btn btn--line" data-back="3">Back</button>
+              <button type="submit" class="btn btn--gold" id="payBtn">Pay $199 — held safely until you approve the shine</button>
+            </div>
+          </div>
 
-      <!-- CONFIRMED -->
-      <div class="wiz-panel" data-panel="5">
-        <p class="eyebrow" style="margin-bottom:8px">Booking Confirmed</p>
-        <h3 style="font-size:26px">You are booked in. Here is your reference:</h3>
-        <p class="bigref" id="confRef" style="margin:14px 0 6px">DG-000000</p>
-        <p style="font-size:15.5px;color:#4A5258;max-width:620px">Keep this reference — you can follow your booking any time on the <a href="track.html" style="color:var(--gold-dark);font-weight:700">Track My Booking</a> page.</p>
-        <div class="summarybox" style="margin-top:22px"><dl id="confList"></dl></div>
-        <span class="f-label">What happens next</span>
-        <ul style="list-style:none;display:grid;gap:11px;font-size:15.5px">
-          <li style="display:flex;gap:10px"><span class="tick">1.</span>The day before, you get a text with your detailer's name and photo.</li>
-          <li style="display:flex;gap:10px"><span class="tick">2.</span>On the day, you get an "on my way" text with a live arrival time.</li>
-          <li style="display:flex;gap:10px"><span class="tick">3.</span>Your detailer photographs the car before starting, then works through your checklist.</li>
-          <li style="display:flex;gap:10px"><span class="tick">4.</span>You receive the after photos, approve the shine, and only then is payment released.</li>
-        </ul>
-        <div class="wiz-nav">
-          <a class="btn btn--gold" id="trackBtn" href="track.html">Track My Booking</a>
-          <a class="btn btn--line" href="index.html">Back to Home</a>
+          <!-- CONFIRMED -->
+          <div class="wiz-panel" data-panel="5">
+            <div class="successmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <p class="eyebrow" style="margin-bottom:8px">Booking Confirmed</p>
+            <h3 style="font-size:26px">You are booked in. Here is your reference:</h3>
+            <p class="bigref" id="confRef" style="margin:14px 0 6px">DG-000000</p>
+            <p style="font-size:15.5px;color:#4A5258;max-width:620px">Keep this reference — you can follow your booking any time on the <a href="track.html" style="color:var(--gold-dark);font-weight:700">Track My Booking</a> page.</p>
+            <div class="summarybox" style="margin-top:22px"><dl id="confList"></dl></div>
+            <span class="f-label">What happens next</span>
+            <ul style="list-style:none;display:grid;gap:11px;font-size:15.5px">
+              <li style="display:flex;gap:10px"><span class="tick">1.</span>The day before, you get a text with your detailer's name and photo.</li>
+              <li style="display:flex;gap:10px"><span class="tick">2.</span>On the day, you get an "on my way" text with a live arrival time.</li>
+              <li style="display:flex;gap:10px"><span class="tick">3.</span>Your detailer photographs the car before starting, then works through your checklist.</li>
+              <li style="display:flex;gap:10px"><span class="tick">4.</span>You receive the after photos, approve the shine, and only then is payment released.</li>
+            </ul>
+            <div class="wiz-nav">
+              <a class="btn btn--gold" id="trackBtn" href="track.html">Track My Booking</a>
+              <a class="btn btn--line" href="index.html">Back to Home</a>
+            </div>
+          </div>
         </div>
+
+        <aside class="wiz-summary" aria-label="Your booking summary">
+          <h3>Your Booking</h3>
+          <dl>
+            <div><dt>Package</dt><dd id="wsPkg">Full Gleam — $199</dd></div>
+            <div><dt>Vehicle size</dt><dd id="wsSize">Car (included)</dd></div>
+            <div><dt>Add-ons</dt><dd id="wsAddons">None</dd></div>
+            <div><dt>Detailer</dt><dd id="wsDetailer">First available verified detailer</dd></div>
+            <div><dt>When</dt><dd id="wsWhen">Pick a date in step 3</dd></div>
+          </dl>
+          <div class="ws-total"><span class="t">Total — locked</span><span class="amt" id="wsTotal">$199</span></div>
+          <p class="ws-held"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg><span>Payment held safely until you approve the shine. The price you see is the price you pay.</span></p>
+        </aside>
       </div>
     </form>
+    <div class="wiz-stickybar" aria-hidden="true">
+      <div class="wsb-l"><small id="wsbPkg">Full Gleam</small>Held until you approve</div>
+      <div class="wsb-amt" id="wsbTotal">$199</div>
+    </div>
   </div>
 </section>
 
@@ -241,13 +286,36 @@ function calcTotal(){
   document.querySelectorAll('.addon').forEach(function(a){ if(a.checked) total += parseInt(a.value,10); });
   return total;
 }
+function addonNames(){
+  var list = [];
+  document.querySelectorAll('.addon').forEach(function(a){ if(a.checked) list.push(a.dataset.name); });
+  return list;
+}
+function updateSummary(){
+  var pkg = val('pkg') || 'full', size = val('size') || 'car';
+  var adds = addonNames();
+  document.getElementById('wsPkg').textContent = PKGNAME[pkg] + ' — $' + BASE[pkg];
+  document.getElementById('wsSize').textContent = SIZENAME[size] + (SIZE[pkg][size] ? ' (+$' + SIZE[pkg][size] + ')' : ' (included)');
+  document.getElementById('wsAddons').textContent = adds.length ? adds.join(', ') : 'None';
+  document.getElementById('wsDetailer').textContent = val('detailer') || 'First available verified detailer';
+  var dv = document.getElementById('bDate').value;
+  document.getElementById('wsWhen').textContent = dv ? (fmtDate(dv) + ' · ' + document.getElementById('bWindow').value) : 'Pick a date in step 3';
+  var t = '$' + calcTotal();
+  document.getElementById('wsTotal').textContent = t;
+  document.getElementById('wsbTotal').textContent = t;
+  document.getElementById('wsbPkg').textContent = PKGNAME[pkg];
+}
 function refreshTotals(){
   var t = calcTotal();
   document.getElementById('totalAmt2').textContent = '$' + t;
   document.getElementById('totalAmt4').textContent = '$' + t;
   document.getElementById('payBtn').textContent = 'Pay $' + t + ' — held safely until you approve the shine';
+  updateSummary();
 }
 document.querySelectorAll('input[name="pkg"], input[name="size"], .addon').forEach(function(el){ el.addEventListener('change', refreshTotals); });
+document.querySelectorAll('input[name="detailer"]').forEach(function(el){ el.addEventListener('change', updateSummary); });
+document.getElementById('bDate').addEventListener('change', updateSummary);
+document.getElementById('bWindow').addEventListener('change', updateSummary);
 
 function zipCheck(){
   var zip = document.getElementById('bZip').value.trim();
@@ -260,9 +328,22 @@ function zipCheck(){
 }
 document.getElementById('bZip').addEventListener('change', zipCheck);
 
+function railTo(n){
+  var cur = Math.min(n, 4);
+  document.querySelectorAll('#stepsBar .rail__step').forEach(function(s){
+    var b = parseInt(s.dataset.bar, 10);
+    var done = (n === 5) || b < cur;
+    s.classList.toggle('done', done);
+    s.classList.toggle('now', n !== 5 && b === cur);
+    s.querySelector('.rail__dot').textContent = done ? '✓' : String(b);
+  });
+  document.querySelectorAll('#stepsBar .rail__line').forEach(function(l, i){
+    l.classList.toggle('done', n === 5 || (i + 1) < cur);
+  });
+}
 function showPanel(n){
   document.querySelectorAll('.wiz-panel').forEach(function(p){ p.classList.toggle('on', p.dataset.panel == String(n)); });
-  document.querySelectorAll('#stepsBar span').forEach(function(s){ s.classList.toggle('on', s.dataset.bar == String(Math.min(n,4))); });
+  railTo(n);
   if(n === 4) buildSummary();
   window.scrollTo({top: document.getElementById('wizForm').offsetTop - 90, behavior:'smooth'});
 }
@@ -306,6 +387,16 @@ function fillDl(id, rows){
   document.getElementById(id).innerHTML = rows.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('');
 }
 function buildSummary(){ fillDl('sumList', summaryRows()); refreshTotals(); }
+
+// Card preview mirror (display only — card fields are never read into the booking and never stored)
+function mirrorCard(){
+  var raw = document.getElementById('cardNum').value.replace(/\D/g,'').slice(0,16);
+  var padded = (raw + '••••••••••••••••').slice(0,16);
+  document.getElementById('pcNum').textContent = padded.replace(/(.{4})/g,'$1 ').trim();
+  document.getElementById('pcName').textContent = document.getElementById('cardName').value.trim() || 'Your name';
+  document.getElementById('pcExp').textContent = document.getElementById('cardExp').value.trim() || 'MM / YY';
+}
+['cardNum','cardName','cardExp'].forEach(function(id){ document.getElementById(id).addEventListener('input', mirrorCard); });
 
 // Preselect from links: ?zip= and ?detailer=
 if(qs.get('zip')){ document.getElementById('bZip').value = qs.get('zip'); }
