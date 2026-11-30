@@ -225,7 +225,8 @@
             <h3 style="font-size:26px">You are booked in. Here is your reference:</h3>
             <p class="bigref" id="confRef" style="margin:14px 0 6px">DG-000000</p>
             <p style="font-size:15.5px;color:#4A5258;max-width:620px">Keep this reference — you can follow your booking any time on the <a href="track.html" style="color:var(--gold-dark);font-weight:700">Track My Booking</a> page.</p>
-            <div class="summarybox" style="margin-top:22px"><dl id="confList"></dl></div>
+            <div id="confCard" style="margin-top:22px"></div>
+            <p class="conf-manage">Need to change the date, detailer or address? <a id="manageLink" href="track.html">Manage your booking</a></p>
             <span class="f-label">What happens next — your journey</span>
             <div class="jt-mini">
               <div class="jtm done"><span class="jtm__dot">✓</span><span class="jtm__t">Booked</span></div>
@@ -237,6 +238,11 @@
               <div class="jtm"><span class="jtm__dot">7</span><span class="jtm__t">Done — paid released</span></div>
             </div>
             <p style="font-size:15.5px;color:#4A5258;max-width:620px">The day before, you get a text with your detailer's name and photo. Follow every stage live on your track page.</p>
+            <div class="conf-after">
+              <p><b>After your Gleam:</b> your payment stays held — you are not charged until you approve the finished car. Then your receipt and rating live on your track page.</p>
+              <p><b>48-Hour Re-Clean Promise:</b> spot something we missed within 48 hours and we come back and re-clean that spot free.</p>
+              <p style="margin-top:12px"><a id="confBookAgain" href="book.html" style="color:var(--gold-dark);font-weight:700">Book another car</a> &nbsp;·&nbsp; <a href="plan.html" style="color:var(--gold-dark);font-weight:700">Keep it gleaming — see the Gleam Plan</a></p>
+            </div>
             <div class="wiz-nav">
               <a class="btn btn--gold" id="trackBtn" href="track.html">Track My Booking</a>
               <a class="btn btn--line" href="index.html">Back to Home</a>
@@ -315,6 +321,7 @@
   <a class="btn btn--gold" href="book.html">Book Now</a>
 </div>
 
+<script src="assets/booking-card.js"></script>
 <script>
 var BASE = {essential:99, full:199, premium:299};
 var PKGNAME = {essential:'Essential Shine', full:'Full Gleam', premium:'Premium Gleam'};
@@ -438,18 +445,6 @@ function fmtDate(v){
   var d = new Date(v + 'T12:00:00');
   return d.toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric', year:'numeric'});
 }
-function summaryRows(){
-  var addons = chosenAddons();
-  return [
-    ['Package', PKGNAME[val('pkg')] + ' — $' + BASE[val('pkg')]],
-    ['Vehicle size', SIZENAME[val('size')] + (SIZE[val('pkg')][val('size')] ? ' (+$' + SIZE[val('pkg')][val('size')] + ')' : ' (included)')],
-    ['Add-ons', addons.length ? addons.join(', ') : 'None'],
-    ['Detailer', val('detailer')],
-    ['When', fmtDate(document.getElementById('bDate').value) + ' · ' + document.getElementById('bWindow').value],
-    ['ZIP', document.getElementById('bZip').value.trim()],
-    ['Total (locked)', '$' + calcTotal()]
-  ];
-}
 function fillDl(id, rows){
   document.getElementById(id).innerHTML = rows.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('');
 }
@@ -480,8 +475,12 @@ function buildSummary(){
 
 // Card fields are display-only in this demo — they are never read into the booking and never stored.
 
-// Preselect from links: ?zip= and ?detailer=
+// Preselect from links: ?zip=, ?detailer= and ?pkg= (book-again)
 if(qs.get('zip')){ document.getElementById('bZip').value = qs.get('zip'); }
+if(qs.get('pkg')){
+  var pkgRadio = document.querySelector('input[name="pkg"][value="' + qs.get('pkg') + '"]');
+  if(pkgRadio) pkgRadio.checked = true;
+}
 if(qs.get('detailer')){
   var key = qs.get('detailer');
   var radio = document.querySelector('input[name="detailer"][data-key="' + key + '"]');
@@ -521,8 +520,10 @@ document.getElementById('wizForm').addEventListener('submit', function(e){
   all.push(booking);
   try { localStorage.setItem('dg_bookings', JSON.stringify(all)); } catch(x) {}
   document.getElementById('confRef').textContent = ref;
-  fillDl('confList', summaryRows().concat([['Name', name], ['Address', address]]));
+  document.getElementById('confCard').innerHTML = DGCard.html(booking);
   document.getElementById('trackBtn').href = 'track.html?ref=' + ref;
+  document.getElementById('manageLink').href = 'track.html?ref=' + ref;
+  document.getElementById('confBookAgain').href = 'book.html?pkg=' + val('pkg');
   showPanel(5);
 });
 
