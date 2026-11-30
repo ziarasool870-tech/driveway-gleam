@@ -9,16 +9,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2711%27%20fill%3D%27%230E1113%27%2F%3E%3Cg%20transform%3D%27translate%284.8%206%29%20scale%28.8%29%27%20fill%3D%27%23C9A24B%27%3E%3Cpath%20d%3D%22M5%2033v-2.6c0-1.7%201.2-2.9%203.2-3.5l5.8-1.4c3.2-4.6%207.4-7.2%2012.5-7.2%205.1%200%208.9%202.5%2012.1%207l3.4%201.4c2%20.6%203%202%203%203.7V33c0%20.8-.7%201.5-1.5%201.5h-3.1a5.6%205.6%200%200%200-11.2%200H19.3a5.6%205.6%200%200%200-11.2%200H6.5C5.7%2034.5%205%2033.8%205%2033Z%22%2F%3E%3Cpath%20d%3D%22M17.1%2024.9c2.3-3.5%205.3-5.1%209.2-5.1%203.9%200%206.7%201.6%209%205.1Z%22%20fill%3D%22%23C7CDD4%22%20opacity%3D%22.38%22%2F%3E%3Ccircle%20cx%3D%2213.7%22%20cy%3D%2234.5%22%20r%3D%223.5%22%2F%3E%3Ccircle%20cx%3D%2235.9%22%20cy%3D%2234.5%22%20r%3D%223.5%22%2F%3E%3Ccircle%20cx%3D%2213.7%22%20cy%3D%2234.5%22%20r%3D%221.5%22%20fill%3D%22%230E1113%22%2F%3E%3Ccircle%20cx%3D%2235.9%22%20cy%3D%2234.5%22%20r%3D%221.5%22%20fill%3D%22%230E1113%22%2F%3E%3Cpath%20d%3D%22M38.5%202.5%2039.9%206.6%2044%208l-4.1%201.4-1.4%204.1-1.4-4.1L33%208l4.1-1.4Z%22%2F%3E%3Cpath%20d%3D%22M29.8%206.2l.8%202.3%202.3.8-2.3.8-.8%202.3-.8-2.3-2.3-.8%202.3-.8Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 </head>
-<body class="dg-v2 bookpage">
+<body class="dg-v2 dg-v3 bookpage dg-v4">
 
 <header class="header">
   <div class="wrap header__in">
     <a class="logo" href="index.html" aria-label="Driveway Gleam home">
-      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <path d="M6 30 C14 14, 26 8, 35 9" stroke="#C9A24B" stroke-width="3" stroke-linecap="round"/>
-        <path d="M31 3 L32.6 7.4 L37 9 L32.6 10.6 L31 15 L29.4 10.6 L25 9 L29.4 7.4 Z" fill="#C9A24B"/>
-      </svg>
+      <svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g fill="#C9A24B"><path d="M5 33v-2.6c0-1.7 1.2-2.9 3.2-3.5l5.8-1.4c3.2-4.6 7.4-7.2 12.5-7.2 5.1 0 8.9 2.5 12.1 7l3.4 1.4c2 .6 3 2 3 3.7V33c0 .8-.7 1.5-1.5 1.5h-3.1a5.6 5.6 0 0 0-11.2 0H19.3a5.6 5.6 0 0 0-11.2 0H6.5C5.7 34.5 5 33.8 5 33Z"/><path d="M17.1 24.9c2.3-3.5 5.3-5.1 9.2-5.1 3.9 0 6.7 1.6 9 5.1Z" fill="#C7CDD4" opacity=".38"/><circle cx="13.7" cy="34.5" r="3.5"/><circle cx="35.9" cy="34.5" r="3.5"/><circle cx="13.7" cy="34.5" r="1.5" fill="#0E1113"/><circle cx="35.9" cy="34.5" r="1.5" fill="#0E1113"/><path d="M38.5 2.5 39.9 6.6 44 8l-4.1 1.4-1.4 4.1-1.4-4.1L33 8l4.1-1.4Z"/><path d="M29.8 6.2l.8 2.3 2.3.8-2.3.8-.8 2.3-.8-2.3-2.3-.8 2.3-.8Z"/></g></svg>
       <span style="color:#fff">Driveway&nbsp;<span>Gleam</span></span>
     </a>
     <nav class="nav">
@@ -60,11 +58,11 @@
             <label class="f-label" for="bZip">Your ZIP code</label>
             <input class="f-input" id="bZip" type="text" inputmode="numeric" maxlength="5" placeholder="e.g. 77002" autocomplete="postal-code">
             <p class="zipmsg" id="zipMsg" role="status" style="color:#4A5258"></p>
-            <span class="f-label">Vehicle size</span>
-            <div class="optcards" id="sizeRow">
-              <label class="optcard"><input type="radio" name="size" value="car" checked><span class="optcard__card"><span class="optcard__t">Car</span><span class="optcard__s">Package price as shown</span></span></label>
-              <label class="optcard"><input type="radio" name="size" value="suv"><span class="optcard__card"><span class="optcard__t">SUV / Truck</span><span class="optcard__s">Size grid applies</span></span></label>
-              <label class="optcard"><input type="radio" name="size" value="xl"><span class="optcard__card"><span class="optcard__t">3-Row / XL</span><span class="optcard__s">Size grid applies</span></span></label>
+            <span class="f-label">Vehicle size — tap your vehicle</span>
+            <div class="sizecards" id="sizeRow">
+              <label class="sizecard"><input type="radio" name="size" value="car" checked><span class="sizecard__check">✓</span><span class="sizecard__card"><span class="sizecard__photo"><img src="https://images.pexels.com/photos/29355951/pexels-photo-29355951.jpeg?auto=compress&cs=tinysrgb&w=800" alt="A sedan car" loading="lazy"></span><span class="sizecard__t">Car</span><span class="sizecard__s">Included in the package price</span></span></label>
+              <label class="sizecard"><input type="radio" name="size" value="suv"><span class="sizecard__check">✓</span><span class="sizecard__card"><span class="sizecard__photo"><img src="https://images.pexels.com/photos/3370332/pexels-photo-3370332.jpeg?auto=compress&cs=tinysrgb&w=800" alt="An SUV" loading="lazy"></span><span class="sizecard__t">SUV / Truck</span><span class="sizecard__s">+$20–$30, by package</span></span></label>
+              <label class="sizecard"><input type="radio" name="size" value="xl"><span class="sizecard__check">✓</span><span class="sizecard__card"><span class="sizecard__photo"><img src="https://images.pexels.com/photos/25851807/pexels-photo-25851807.jpeg?auto=compress&cs=tinysrgb&w=800" alt="A pickup truck" loading="lazy"></span><span class="sizecard__t">3-Row / XL</span><span class="sizecard__s">+$30–$50, by package</span></span></label>
             </div>
             <p class="pkg-note" style="margin-top:20px">One simple size grid: SUV / Truck adds $30 to Full and Premium ($20 to Essential); 3-Row / XL adds $50 to Full and Premium ($30 to Essential). That grid is the only adjustment — ever.</p>
             <div class="err" id="err1"></div>
@@ -76,9 +74,9 @@
             <h3 style="font-size:22px;margin-bottom:4px">Step 2 of 4 — Pick a package</h3>
             <span class="f-label">Package</span>
             <div class="pkgpick-grid" id="pkgRow">
-              <label class="pkgpick"><input type="radio" name="pkg" value="essential"><span class="pkgpick__check">✓</span><span class="pkgpick__card"><span class="pkgpick__name">Essential Shine</span><span class="pkgpick__price">$99</span><span class="pkgpick__meta">About 1 hour</span></span></label>
-              <label class="pkgpick"><input type="radio" name="pkg" value="full" checked><span class="pkgpick__badge">★ Most Popular</span><span class="pkgpick__check">✓</span><span class="pkgpick__card"><span class="pkgpick__name">Full Gleam</span><span class="pkgpick__price">$199</span><span class="pkgpick__meta">About 2–3 hours</span></span></label>
-              <label class="pkgpick"><input type="radio" name="pkg" value="premium"><span class="pkgpick__check">✓</span><span class="pkgpick__card"><span class="pkgpick__name">Premium Gleam</span><span class="pkgpick__price">$299</span><span class="pkgpick__meta">About 3–4 hours</span></span></label>
+              <label class="pkgpick pkgpick--essential"><input type="radio" name="pkg" value="essential"><span class="pkgpick__check">✓</span><span class="pkgpick__card"><span class="pkgpick__photo"><img src="https://images.pexels.com/photos/5693659/pexels-photo-5693659.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Foam rinse over a freshly washed car" loading="lazy"><span class="pkgpick__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.4 4.1 5.8 7.1 5.8 9.9a5.8 5.8 0 0 1-11.6 0c0-2.8 2.4-5.8 5.8-9.9z"/><path d="M9.3 13.6a2.9 2.9 0 0 0 2.1 3.1"/></svg></span></span><span class="pkgpick__name">Essential Shine</span><span class="pkgpick__price">$99</span><span class="pkgpick__meta">About 1 hour</span><span class="pkgpick__inc">Hand wash · wheels &amp; tire shine</span><span class="pkgpick__inc">Full vacuum · glass inside &amp; out</span></span></label>
+              <label class="pkgpick pkgpick--full"><input type="radio" name="pkg" value="full" checked><span class="pkgpick__badge">★ Most Popular</span><span class="pkgpick__check">✓</span><span class="pkgpick__card"><span class="pkgpick__photo"><img src="https://images.pexels.com/photos/6873180/pexels-photo-6873180.jpeg?auto=compress&cs=tinysrgb&w=800" alt="A detailer pressure-rinsing foam off a car" loading="lazy"><span class="pkgpick__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.5 12.8 9.3 17.6 11l-4.8 1.8L11 17.6l-1.8-4.8L4.4 11l4.8-1.7z"/><path d="M18.4 15.6l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/></svg></span></span><span class="pkgpick__name">Full Gleam</span><span class="pkgpick__price">$199</span><span class="pkgpick__meta">About 2–3 hours</span><span class="pkgpick__inc">Everything in Essential, plus</span><span class="pkgpick__inc">Mats washed · spray wax shine</span><span class="pkgpick__inc">Leather cleaned &amp; conditioned</span></span></label>
+              <label class="pkgpick pkgpick--premium"><input type="radio" name="pkg" value="premium"><span class="pkgpick__check">✓</span><span class="pkgpick__card"><span class="pkgpick__photo"><img src="https://images.pexels.com/photos/6872582/pexels-photo-6872582.jpeg?auto=compress&cs=tinysrgb&w=800" alt="A luxury car with a deep glossy finish" loading="lazy"><span class="pkgpick__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5h10L19.5 9 12 19.5 4.5 9z"/><path d="M4.5 9h15"/><path d="M9.2 9 12 19.5 14.8 9"/><path d="M7 4.5 9.2 9l2.8-4.5L14.8 9 17 4.5"/></svg></span></span><span class="pkgpick__name">Premium Gleam</span><span class="pkgpick__price">$299</span><span class="pkgpick__meta">About 3–4 hours</span><span class="pkgpick__inc">Everything in Full, plus</span><span class="pkgpick__inc">Shampoo extraction · machine polish</span><span class="pkgpick__inc">Ceramic spray protection</span></span></label>
             </div>
             <span class="f-label">Add-ons — fixed prices, approved by you now</span>
             <div class="addons" id="addonList">
@@ -103,7 +101,7 @@
             <h3 style="font-size:22px;margin-bottom:4px">Step 3 of 4 — Pick a detailer and time</h3>
             <span class="f-label">Your detailer</span>
             <div class="detpick-grid" id="detRow">
-              <label class="detpick"><input type="radio" name="detailer" value="First available verified detailer" checked><span class="detpick__check">✓</span><span class="detpick__card"><span class="detpick__img" style="background:linear-gradient(150deg,#262C31,#0E1113);display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M6 30 C14 14, 26 8, 35 9" stroke="#C9A24B" stroke-width="3" stroke-linecap="round"/><path d="M31 3 L32.6 7.4 L37 9 L32.6 10.6 L31 15 L29.4 10.6 L25 9 L29.4 7.4 Z" fill="#C9A24B"/></svg></span><span><span class="detpick__name">First available</span><span class="detpick__area">Fastest slot, verified either way</span></span></span></label>
+              <label class="detpick"><input type="radio" name="detailer" value="First available verified detailer" checked><span class="detpick__check">✓</span><span class="detpick__card"><span class="detpick__img" style="background:linear-gradient(150deg,#262C31,#0E1113);display:flex;align-items:center;justify-content:center"><svg width="34" height="34" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g fill="#C9A24B"><path d="M5 33v-2.6c0-1.7 1.2-2.9 3.2-3.5l5.8-1.4c3.2-4.6 7.4-7.2 12.5-7.2 5.1 0 8.9 2.5 12.1 7l3.4 1.4c2 .6 3 2 3 3.7V33c0 .8-.7 1.5-1.5 1.5h-3.1a5.6 5.6 0 0 0-11.2 0H19.3a5.6 5.6 0 0 0-11.2 0H6.5C5.7 34.5 5 33.8 5 33Z"/><path d="M17.1 24.9c2.3-3.5 5.3-5.1 9.2-5.1 3.9 0 6.7 1.6 9 5.1Z" fill="#C7CDD4" opacity=".38"/><circle cx="13.7" cy="34.5" r="3.5"/><circle cx="35.9" cy="34.5" r="3.5"/><circle cx="13.7" cy="34.5" r="1.5" fill="#0E1113"/><circle cx="35.9" cy="34.5" r="1.5" fill="#0E1113"/><path d="M38.5 2.5 39.9 6.6 44 8l-4.1 1.4-1.4 4.1-1.4-4.1L33 8l4.1-1.4Z"/><path d="M29.8 6.2l.8 2.3 2.3.8-2.3.8-.8 2.3-.8-2.3-2.3-.8 2.3-.8Z"/></g></svg></span><span><span class="detpick__name">First available</span><span class="detpick__area">Fastest slot, verified either way</span></span></span></label>
               <label class="detpick"><input type="radio" name="detailer" value="Maya" data-key="maya"><span class="detpick__check">✓</span><span class="detpick__card"><span class="detpick__img"><img src="https://images.pexels.com/photos/6872144/pexels-photo-6872144.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Maya, a Driveway Gleam founding detailer"></span><span><span class="detpick__name">Maya <span class="vbadge vbadge--sm">✓ ID Verified</span></span><span class="detpick__area">Katy · Cypress · Energy Corridor</span></span></span></label>
               <label class="detpick"><input type="radio" name="detailer" value="Andre" data-key="andre"><span class="detpick__check">✓</span><span class="detpick__card"><span class="detpick__img"><img src="https://images.pexels.com/photos/6872176/pexels-photo-6872176.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Andre, a Driveway Gleam founding detailer"></span><span><span class="detpick__name">Andre <span class="vbadge vbadge--sm">✓ ID Verified</span></span><span class="detpick__area">Sugar Land · Missouri City · Pearland</span></span></span></label>
               <label class="detpick"><input type="radio" name="detailer" value="Luis" data-key="luis"><span class="detpick__check">✓</span><span class="detpick__card"><span class="detpick__img"><img src="https://images.pexels.com/photos/31390691/pexels-photo-31390691.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Luis, a Driveway Gleam founding detailer"></span><span><span class="detpick__name">Luis <span class="vbadge vbadge--sm">✓ ID Verified</span></span><span class="detpick__area">Spring · The Woodlands · Humble</span></span></span></label>
@@ -130,47 +128,89 @@
           <div class="wiz-panel" data-panel="4">
             <h3 style="font-size:22px;margin-bottom:4px">Step 4 of 4 — Pay and confirm</h3>
             <span class="f-label">Your booking</span>
-            <div class="summarybox"><dl id="sumList"></dl></div>
+            <div class="sumcard">
+              <div class="sumcard__pkg">
+                <span class="sumcard__icon" id="sumPkgIcon"></span>
+                <div>
+                  <p class="sumcard__name" id="sumPkgName">Full Gleam — $199</p>
+                  <p class="sumcard__meta" id="sumPkgMeta">About 2–3 hours</p>
+                </div>
+                <span class="lockpill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Price locked</span>
+              </div>
+              <dl class="sumcard__rows" id="sumList"></dl>
+              <div class="sumcard__total"><span class="t">Total</span><span class="amt" id="sumTotal">$199</span></div>
+            </div>
             <span class="f-label">Your details</span>
-            <div class="f-row">
-              <input class="f-input" type="text" id="bName" placeholder="Full name" style="flex:1;min-width:200px" autocomplete="name">
-              <input class="f-input" type="tel" id="bPhone" placeholder="Mobile number for job-day texts" style="flex:1;min-width:200px" autocomplete="tel">
-            </div>
-            <input class="f-input" type="text" id="bAddress" placeholder="Street address — where the car will be" style="margin-top:10px" autocomplete="street-address">
-            <input class="f-input" type="text" id="bConcerns" placeholder="What bothers you most about your car right now? (up to 3 things — handled first)" style="margin-top:10px">
-            <div class="f-row" style="margin-top:10px;align-items:center">
-              <label for="bScent" style="font-family:var(--font-head);font-weight:700;font-size:15px">Finishing scent:</label>
-              <select class="f-select" id="bScent" style="flex:1;min-width:200px">
-                <option>Unscented (recommended)</option>
-                <option>Light Fresh</option>
-                <option>New Car</option>
-              </select>
-            </div>
-            <span class="f-label">Payment — held safely until you approve the shine</span>
-            <div class="paycard" aria-hidden="true">
-              <div class="paycard__top">
-                <svg class="paycard__chip" viewBox="0 0 44 32" fill="none" aria-hidden="true"><rect x="1" y="1" width="42" height="30" rx="6" fill="#C9A24B"/><path d="M1 11h13M1 21h13M43 11H30M43 21H30M14 1v30M30 1v30" stroke="#0E1113" stroke-width="1.6" opacity=".45"/></svg>
-                <span class="paycard__brand">Driveway <span>Gleam</span></span>
+            <div class="detailspanel">
+              <div class="f-grid2">
+                <div>
+                  <label class="f-label" for="bName">Full name</label>
+                  <div class="f-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 19.5c1.2-3.2 3.9-4.8 7-4.8s5.8 1.6 7 4.8"/></svg>
+                    <input class="f-input f-input--icon" type="text" id="bName" placeholder="Your full name" autocomplete="name">
+                  </div>
+                </div>
+                <div>
+                  <label class="f-label" for="bPhone">Mobile number</label>
+                  <div class="f-wrap">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <input class="f-input f-input--icon" type="tel" id="bPhone" placeholder="For job-day texts" autocomplete="tel">
+                  </div>
+                </div>
               </div>
-              <p class="paycard__num" id="pcNum">•••• •••• •••• ••••</p>
-              <div class="paycard__row">
-                <span>Card holder<b id="pcName">Your name</b></span>
-                <span>Expires<b id="pcExp">MM / YY</b></span>
-                <span>Status<b>Held safely</b></span>
+              <div>
+                <label class="f-label" for="bAddress">Street address — where the car will be</label>
+                <div class="f-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <input class="f-input f-input--icon" type="text" id="bAddress" placeholder="Start typing your address" autocomplete="street-address">
+                  <div class="addr-dd" id="addrDd" role="listbox" aria-label="Address suggestions" hidden></div>
+                </div>
+              </div>
+              <div>
+                <label class="f-label" for="bConcerns">What bothers you most about your car? <span class="f-opt">(optional — up to 3 things, handled first)</span></label>
+                <div class="f-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                  <input class="f-input f-input--icon" type="text" id="bConcerns" placeholder="e.g. Pet hair, dull paint, stained seats">
+                </div>
+              </div>
+              <div>
+                <label class="f-label" for="bScent">Finishing scent</label>
+                <select class="f-select" id="bScent">
+                  <option>Unscented (recommended)</option>
+                  <option>Light Fresh</option>
+                  <option>New Car</option>
+                </select>
               </div>
             </div>
-            <input class="f-input" type="text" id="cardNum" inputmode="numeric" autocomplete="off" placeholder="Card number" maxlength="23">
-            <div class="f-row" style="margin-top:10px">
-              <input class="f-input" type="text" id="cardExp" inputmode="numeric" autocomplete="off" placeholder="Expiry (MM / YY)" maxlength="9" style="flex:1;min-width:140px">
-              <input class="f-input" type="text" id="cardCvc" inputmode="numeric" autocomplete="off" placeholder="CVC" maxlength="4" style="flex:1;min-width:120px">
-              <input class="f-input" type="text" id="cardName" autocomplete="off" placeholder="Name on card" style="flex:2;min-width:180px">
+            <div class="payblock">
+              <span class="f-label">Payment — held safely until you approve the shine</span>
+              <div class="paycard" aria-hidden="true">
+                <div class="paycard__top">
+                  <svg class="paycard__chip" viewBox="0 0 44 32" fill="none" aria-hidden="true"><rect x="1" y="1" width="42" height="30" rx="6" fill="#C9A24B"/><path d="M1 11h13M1 21h13M43 11H30M43 21H30M14 1v30M30 1v30" stroke="#0E1113" stroke-width="1.6" opacity=".45"/></svg>
+                  <span class="paycard__brand">Driveway <span>Gleam</span></span>
+                </div>
+                <p class="paycard__num" id="pcNum">•••• •••• •••• ••••</p>
+                <div class="paycard__row">
+                  <span>Card holder<b id="pcName">Your name</b></span>
+                  <span>Expires<b id="pcExp">MM / YY</b></span>
+                  <span>Status<b>Held safely</b></span>
+                </div>
+              </div>
+              <div class="payfields">
+                <input class="f-input" type="text" id="cardNum" inputmode="numeric" autocomplete="off" placeholder="Card number" maxlength="23">
+                <div class="f-row">
+                  <input class="f-input" type="text" id="cardExp" inputmode="numeric" autocomplete="off" placeholder="Expiry (MM / YY)" maxlength="9" style="flex:1;min-width:140px">
+                  <input class="f-input" type="text" id="cardCvc" inputmode="numeric" autocomplete="off" placeholder="CVC" maxlength="4" style="flex:1;min-width:120px">
+                  <input class="f-input" type="text" id="cardName" autocomplete="off" placeholder="Name on card" style="flex:2;min-width:180px">
+                </div>
+              </div>
+              <div class="shieldrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
+                <p><b>Held safely until you approve the shine.</b> Your card places a hold — the payment is released to your detailer only after you approve the finished car, or automatically 24 hours after completion.</p>
+              </div>
+              <div class="totalrow"><span class="t">Total — locked at this price</span><span class="amt" id="totalAmt4">$199</span></div>
+              <p class="heldline">Your card places a hold for this amount. The payment is released to your detailer only after you approve the finished car — or automatically 24 hours after completion. The 48-Hour Re-Clean Promise applies either way.</p>
             </div>
-            <div class="shieldrow">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
-              <p><b>Held safely until you approve the shine.</b> Your card places a hold — the payment is released to your detailer only after you approve the finished car, or automatically 24 hours after completion.</p>
-            </div>
-            <div class="totalrow"><span class="t">Total — locked at this price</span><span class="amt" id="totalAmt4">$199</span></div>
-            <p class="heldline">Your card places a hold for this amount. The payment is released to your detailer only after you approve the finished car — or automatically 24 hours after completion. The 48-Hour Re-Clean Promise applies either way.</p>
             <div class="err" id="err4"></div>
             <div class="wiz-nav">
               <button type="button" class="btn btn--line" data-back="3">Back</button>
@@ -186,13 +226,17 @@
             <p class="bigref" id="confRef" style="margin:14px 0 6px">DG-000000</p>
             <p style="font-size:15.5px;color:#4A5258;max-width:620px">Keep this reference — you can follow your booking any time on the <a href="track.html" style="color:var(--gold-dark);font-weight:700">Track My Booking</a> page.</p>
             <div class="summarybox" style="margin-top:22px"><dl id="confList"></dl></div>
-            <span class="f-label">What happens next</span>
-            <ul style="list-style:none;display:grid;gap:11px;font-size:15.5px">
-              <li style="display:flex;gap:10px"><span class="tick">1.</span>The day before, you get a text with your detailer's name and photo.</li>
-              <li style="display:flex;gap:10px"><span class="tick">2.</span>On the day, you get an "on my way" text with a live arrival time.</li>
-              <li style="display:flex;gap:10px"><span class="tick">3.</span>Your detailer photographs the car before starting, then works through your checklist.</li>
-              <li style="display:flex;gap:10px"><span class="tick">4.</span>You receive the after photos, approve the shine, and only then is payment released.</li>
-            </ul>
+            <span class="f-label">What happens next — your journey</span>
+            <div class="jt-mini">
+              <div class="jtm done"><span class="jtm__dot">✓</span><span class="jtm__t">Booked</span></div>
+              <div class="jtm"><span class="jtm__dot">2</span><span class="jtm__t">Detailer assigned</span></div>
+              <div class="jtm"><span class="jtm__dot">3</span><span class="jtm__t">On the way</span></div>
+              <div class="jtm"><span class="jtm__dot">4</span><span class="jtm__t">Detailing in progress</span></div>
+              <div class="jtm"><span class="jtm__dot">5</span><span class="jtm__t">After-photos ready</span></div>
+              <div class="jtm"><span class="jtm__dot">6</span><span class="jtm__t">You approve</span></div>
+              <div class="jtm"><span class="jtm__dot">7</span><span class="jtm__t">Done — paid released</span></div>
+            </div>
+            <p style="font-size:15.5px;color:#4A5258;max-width:620px">The day before, you get a text with your detailer's name and photo. Follow every stage live on your track page.</p>
             <div class="wiz-nav">
               <a class="btn btn--gold" id="trackBtn" href="track.html">Track My Booking</a>
               <a class="btn btn--line" href="index.html">Back to Home</a>
@@ -214,9 +258,10 @@
         </aside>
       </div>
     </form>
-    <div class="wiz-stickybar" aria-hidden="true">
+    <div class="wiz-stickybar" id="wizBar">
       <div class="wsb-l"><small id="wsbPkg">Full Gleam</small>Held until you approve</div>
       <div class="wsb-amt" id="wsbTotal">$199</div>
+      <button type="button" class="wsb-btn" id="wsbBtn">Next — Packages</button>
     </div>
   </div>
 </section>
@@ -226,10 +271,7 @@
     <div class="foot">
       <div class="foot__brand">
         <a class="logo" href="index.html" aria-label="Driveway Gleam home">
-          <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-            <path d="M6 30 C14 14, 26 8, 35 9" stroke="#C9A24B" stroke-width="3" stroke-linecap="round"/>
-            <path d="M31 3 L32.6 7.4 L37 9 L32.6 10.6 L31 15 L29.4 10.6 L25 9 L29.4 7.4 Z" fill="#C9A24B"/>
-          </svg>
+          <svg width="32" height="32" viewBox="0 0 48 48" fill="none" aria-hidden="true"><g fill="#C9A24B"><path d="M5 33v-2.6c0-1.7 1.2-2.9 3.2-3.5l5.8-1.4c3.2-4.6 7.4-7.2 12.5-7.2 5.1 0 8.9 2.5 12.1 7l3.4 1.4c2 .6 3 2 3 3.7V33c0 .8-.7 1.5-1.5 1.5h-3.1a5.6 5.6 0 0 0-11.2 0H19.3a5.6 5.6 0 0 0-11.2 0H6.5C5.7 34.5 5 33.8 5 33Z"/><path d="M17.1 24.9c2.3-3.5 5.3-5.1 9.2-5.1 3.9 0 6.7 1.6 9 5.1Z" fill="#C7CDD4" opacity=".38"/><circle cx="13.7" cy="34.5" r="3.5"/><circle cx="35.9" cy="34.5" r="3.5"/><circle cx="13.7" cy="34.5" r="1.5" fill="#0E1113"/><circle cx="35.9" cy="34.5" r="1.5" fill="#0E1113"/><path d="M38.5 2.5 39.9 6.6 44 8l-4.1 1.4-1.4 4.1-1.4-4.1L33 8l4.1-1.4Z"/><path d="M29.8 6.2l.8 2.3 2.3.8-2.3.8-.8 2.3-.8-2.3-2.3-.8 2.3-.8Z"/></g></svg>
           <span style="color:#fff">Driveway&nbsp;<span>Gleam</span></span>
         </a>
         <p>Showroom shine, right in your driveway. Verified mobile detailing across Greater Houston.</p>
@@ -304,11 +346,14 @@ function updateSummary(){
   document.getElementById('wsTotal').textContent = t;
   document.getElementById('wsbTotal').textContent = t;
   document.getElementById('wsbPkg').textContent = PKGNAME[pkg];
+  if(typeof syncWsb === 'function') syncWsb();
 }
 function refreshTotals(){
   var t = calcTotal();
   document.getElementById('totalAmt2').textContent = '$' + t;
   document.getElementById('totalAmt4').textContent = '$' + t;
+  var st = document.getElementById('sumTotal');
+  if(st) st.textContent = '$' + t;
   document.getElementById('payBtn').textContent = 'Pay $' + t + ' — held safely until you approve the shine';
   updateSummary();
 }
@@ -345,8 +390,29 @@ function showPanel(n){
   document.querySelectorAll('.wiz-panel').forEach(function(p){ p.classList.toggle('on', p.dataset.panel == String(n)); });
   railTo(n);
   if(n === 4) buildSummary();
+  syncWsb();
   window.scrollTo({top: document.getElementById('wizForm').offsetTop - 90, behavior:'smooth'});
 }
+function syncWsb(){
+  var on = document.querySelector('.wiz-panel.on');
+  var bar = document.getElementById('wizBar');
+  var btn = document.getElementById('wsbBtn');
+  if(!on || !bar || !btn) return;
+  var n = parseInt(on.dataset.panel, 10);
+  bar.classList.toggle('wsb--hide', n === 5);
+  if(n === 1) btn.textContent = 'Next — Packages';
+  else if(n === 2) btn.textContent = 'Next — Detailer & Time';
+  else if(n === 3) btn.textContent = 'Next — Pay & Confirm';
+  else if(n === 4) btn.textContent = 'Pay ' + document.getElementById('wsbTotal').textContent;
+}
+document.getElementById('wsbBtn').addEventListener('click', function(){
+  var on = document.querySelector('.wiz-panel.on');
+  if(!on) return;
+  var n = parseInt(on.dataset.panel, 10);
+  if(n === 4){ document.getElementById('payBtn').click(); return; }
+  var nx = document.querySelector('[data-next="' + (n + 1) + '"]');
+  if(nx) nx.click();
+});
 function err(id, msg){ var e = document.getElementById(id); if(msg){ e.textContent = msg; e.style.display = 'block'; } else { e.style.display = 'none'; } }
 
 document.querySelectorAll('[data-next]').forEach(function(b){
@@ -386,7 +452,30 @@ function summaryRows(){
 function fillDl(id, rows){
   document.getElementById(id).innerHTML = rows.map(function(r){ return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('');
 }
-function buildSummary(){ fillDl('sumList', summaryRows()); refreshTotals(); }
+var PKGMETA = {essential:'About 1 hour', full:'About 2–3 hours', premium:'About 3–4 hours'};
+var PKGICONS = {
+  essential:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.4 4.1 5.8 7.1 5.8 9.9a5.8 5.8 0 0 1-11.6 0c0-2.8 2.4-5.8 5.8-9.9z"/><path d="M9.3 13.6a2.9 2.9 0 0 0 2.1 3.1"/></svg>',
+  full:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.5 12.8 9.3 17.6 11l-4.8 1.8L11 17.6l-1.8-4.8L4.4 11l4.8-1.7z"/><path d="M18.4 15.6l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"/></svg>',
+  premium:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5h10L19.5 9 12 19.5 4.5 9z"/><path d="M4.5 9h15"/><path d="M9.2 9 12 19.5 14.8 9"/><path d="M7 4.5 9.2 9l2.8-4.5L14.8 9 17 4.5"/></svg>'
+};
+function buildSummary(){
+  var pkg = val('pkg') || 'full';
+  document.getElementById('sumPkgName').textContent = PKGNAME[pkg] + ' — $' + BASE[pkg];
+  document.getElementById('sumPkgMeta').textContent = PKGMETA[pkg];
+  var ic = document.getElementById('sumPkgIcon');
+  ic.innerHTML = PKGICONS[pkg];
+  ic.className = 'sumcard__icon sumcard__icon--' + pkg;
+  var rows = [];
+  rows.push(['Vehicle size', SIZENAME[val('size')] + (SIZE[pkg][val('size')] ? ' (+$' + SIZE[pkg][val('size')] + ')' : ' (included)')]);
+  var adds = [];
+  document.querySelectorAll('.addon').forEach(function(a){ if(a.checked) adds.push([a.dataset.name, '+$' + a.value]); });
+  if(adds.length){ adds.forEach(function(r){ rows.push(r); }); } else { rows.push(['Add-ons', 'None']); }
+  rows.push(['Detailer', val('detailer')]);
+  rows.push(['When', fmtDate(document.getElementById('bDate').value) + ' · ' + document.getElementById('bWindow').value]);
+  rows.push(['ZIP', document.getElementById('bZip').value.trim()]);
+  fillDl('sumList', rows);
+  refreshTotals();
+}
 
 // Card preview mirror (display only — card fields are never read into the booking and never stored)
 function mirrorCard(){
@@ -443,6 +532,86 @@ document.getElementById('wizForm').addEventListener('submit', function(e){
   document.getElementById('trackBtn').href = 'track.html?ref=' + ref;
   showPanel(5);
 });
+
+// Address auto-fetch — Photon (photon.komoot.io, free, no key).
+// Only the address text being typed is sent; if Photon is unreachable the field works exactly as before.
+(function(){
+  var input = document.getElementById('bAddress');
+  var dd = document.getElementById('addrDd');
+  if(!input || !dd) return;
+  var timer = null, seq = 0, items = [], activeIdx = -1;
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function hide(){ dd.hidden = true; dd.innerHTML = ''; items = []; activeIdx = -1; }
+  function pick(i){
+    var r = items[i];
+    if(!r) return;
+    input.value = r.l1;
+    if(r.postcode){
+      var zipEl = document.getElementById('bZip');
+      zipEl.value = r.postcode;
+      zipEl.dispatchEvent(new Event('change', {bubbles:true}));
+      buildSummary();
+    }
+    hide();
+    input.focus();
+  }
+  function render(results){
+    items = results;
+    activeIdx = -1;
+    if(document.activeElement !== input){ hide(); return; }
+    if(!results.length){ hide(); return; }
+    dd.innerHTML = results.map(function(r, i){
+      return '<button type="button" class="addr-opt" role="option" data-i="' + i + '"><span class="addr-opt__l1">' + esc(r.l1) + '</span><span class="addr-opt__l2">' + esc(r.l2) + '</span></button>';
+    }).join('');
+    dd.hidden = false;
+    dd.querySelectorAll('.addr-opt').forEach(function(b){
+      b.addEventListener('mousedown', function(e){ e.preventDefault(); pick(parseInt(b.dataset.i, 10)); });
+    });
+  }
+  function search(q){
+    var my = ++seq;
+    var url = 'https://photon.komoot.io/api/?q=' + encodeURIComponent(q) + '&limit=5&lang=en&lat=29.7604&lon=-95.3698';
+    fetch(url).then(function(res){ return res.json(); }).then(function(data){
+      if(my !== seq) return;
+      var out = [];
+      (data && data.features ? data.features : []).forEach(function(f){
+        var p = (f && f.properties) || {};
+        if(p.countrycode !== 'US' && p.country !== 'United States') return;
+        var l1 = (((p.housenumber || '') + ' ' + (p.street || p.name || '')).trim());
+        if(!l1) return;
+        var parts = [];
+        if(p.city) parts.push(p.city);
+        var tail = (((p.state || '') + ' ' + (p.postcode || '')).trim());
+        if(tail) parts.push(tail);
+        out.push({l1: l1, l2: parts.join(', '), postcode: p.postcode || ''});
+      });
+      render(out.slice(0, 5));
+    }).catch(function(){ if(my === seq) hide(); });
+  }
+  input.addEventListener('input', function(){
+    var q = input.value.trim();
+    if(timer) clearTimeout(timer);
+    if(q.length < 3){ seq++; hide(); return; }
+    timer = setTimeout(function(){ search(q); }, 300);
+  });
+  input.addEventListener('keydown', function(e){
+    if(dd.hidden) return;
+    if(e.key === 'Escape'){ hide(); return; }
+    if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+      e.preventDefault();
+      var opts = dd.querySelectorAll('.addr-opt');
+      if(!opts.length) return;
+      activeIdx = e.key === 'ArrowDown' ? Math.min(activeIdx + 1, opts.length - 1) : Math.max(activeIdx - 1, 0);
+      opts.forEach(function(o, i){ o.classList.toggle('active', i === activeIdx); });
+    } else if(e.key === 'Enter' && activeIdx >= 0){
+      e.preventDefault();
+      pick(activeIdx);
+    }
+  });
+  input.addEventListener('blur', function(){ setTimeout(hide, 150); });
+  document.addEventListener('click', function(e){ if(e.target !== input && !dd.contains(e.target)) hide(); });
+})();
 </script>
+<script src="assets/app.js"></script>
 </body>
 </html>
