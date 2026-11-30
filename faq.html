@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body class="dg-v2">
 
 <header class="header">
   <div class="wrap header__in">
@@ -104,7 +104,7 @@
       <p class="eyebrow">Contact</p>
       <h2 style="font-size:clamp(26px,3.6vw,36px)">Talk to a human</h2>
       <p class="lede lede--dark" style="margin-top:12px">Open 7 days, 8 AM – 7 PM. We answer within 2 hours.</p>
-      <form class="wizard" id="contactForm" style="box-shadow:0 24px 50px rgba(14,17,19,.10);border:1px solid var(--line-light);margin-top:30px">
+      <form class="formpanel" id="contactForm" style="margin-top:30px">
         <div class="formgrid">
           <div>
             <label class="f-label" for="cName">Your name</label>
@@ -208,6 +208,45 @@ document.getElementById('contactForm').addEventListener('submit', function(e){
   var ok = document.getElementById('contactOk');
   ok.style.display = 'block';
   ok.scrollIntoView({behavior:'smooth', block:'center'});
+});
+</script>
+<script>
+// Smooth FAQ accordion (progressive enhancement — native details behaviour remains the fallback)
+document.querySelectorAll('.faq details').forEach(function(d){
+  var summary = d.querySelector('summary');
+  var body = d.querySelector('p');
+  if(!summary || !body) return;
+  summary.addEventListener('click', function(e){
+    e.preventDefault();
+    if(d.dataset.anim) return;
+    if(d.open){
+      d.dataset.anim = '1';
+      body.style.overflow = 'hidden';
+      body.style.height = body.scrollHeight + 'px';
+      requestAnimationFrame(function(){
+        body.style.transition = 'height .28s ease, opacity .28s ease';
+        body.style.height = '0px';
+        body.style.opacity = '0';
+      });
+      setTimeout(function(){
+        d.open = false;
+        body.style.cssText = '';
+        delete d.dataset.anim;
+      }, 290);
+    } else {
+      d.open = true;
+      var target = body.scrollHeight;
+      body.style.overflow = 'hidden';
+      body.style.height = '0px';
+      body.style.opacity = '0';
+      requestAnimationFrame(function(){
+        body.style.transition = 'height .3s ease, opacity .3s ease';
+        body.style.height = target + 'px';
+        body.style.opacity = '1';
+      });
+      setTimeout(function(){ body.style.cssText = ''; }, 310);
+    }
+  });
 });
 </script>
 </body>
