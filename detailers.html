@@ -203,6 +203,7 @@
           <li><a href="hosts.html">For Turo Hosts</a></li>
           <li><a href="join.html">Join as a Detailer</a></li>
           <li><a href="track.html">Track My Booking</a></li>
+          <li><a href="account.html">My Profile</a></li>
           <li><a href="worker.html">Detailer View</a></li>
         </ul>
       </div>
@@ -229,6 +230,44 @@
   <a class="btn btn--gold" href="book.html">Book Now</a>
 </div>
 
+<script src="assets/dg-data.js"></script>
+<script>
+/* Real record only: job counts and reviews on these cards come from
+   actual completed, client-rated bookings stored on this device.
+   Until a detailer has them, the honest founding state stays. */
+(function(){
+  var NAMES = {maya:'Maya', andre:'Andre', luis:'Luis'};
+  document.querySelectorAll('article.det-card').forEach(function(card){
+    var link = card.querySelector('a[href*="detailer="]');
+    if(!link) return;
+    var key = (link.getAttribute('href').split('detailer=')[1] || '').split('&')[0];
+    var name = NAMES[key];
+    if(!name) return;
+    var count = DGData.completedCount(name);
+    card.querySelectorAll('.det-fields div').forEach(function(row){
+      if(row.textContent.indexOf('Jobs on Driveway Gleam:') !== -1){
+        row.querySelector('span:last-child').innerHTML = '<b>Jobs on Driveway Gleam:</b> ' +
+          (count > 0 ? count + (count === 1 ? ' job' : ' jobs') + ' completed and client-approved'
+                     : 'Founding detailer — first jobs now booking. Be one of their first clients.');
+      }
+    });
+    var rv = DGData.ratingsFor(name);
+    if(rv.length){
+      var avg = rv.reduce(function(sum, r){ return sum + r.stars; }, 0) / rv.length;
+      var box = document.createElement('div');
+      box.className = 'det-reviews';
+      box.innerHTML = '<span class="f-label" style="margin:0 0 6px">Client reviews — ' + avg.toFixed(1) + ' average from ' + rv.length + (rv.length === 1 ? ' verified job' : ' verified jobs') + '</span>' +
+        rv.slice(0, 3).map(function(r){
+          return '<div class="review-item"><span class="review-item__stars">' + DGData.starsStr(r.stars) + '</span>' +
+            (r.comment ? '<p>“' + DGData.esc(r.comment) + '”</p>' : '') +
+            '<small>' + DGData.esc(r.client) + ' · verified job ' + DGData.esc(r.ref) + '</small></div>';
+        }).join('');
+      var note = card.querySelector('.rating-note');
+      if(note) note.replaceWith(box);
+    }
+  });
+})();
+</script>
 <script src="assets/app.js"></script>
 </body>
 </html>
