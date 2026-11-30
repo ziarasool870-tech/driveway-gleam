@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Detailer View — Driveway Gleam | Your Jobs &amp; Client Chat</title>
+<title>Detailer Profile — Driveway Gleam | Your Jobs, Earnings & Reviews</title>
 <meta name="description" content="Driveway Gleam detailers: open your booking, check in as you go, and message your client — all inside Driveway Gleam, numbers hidden.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,16 +29,67 @@
   </div>
 </header>
 
+
 <section class="pagehero">
   <div class="wrap">
-    <p class="eyebrow">Detailer View</p>
-    <h1>Your jobs, <em>in one place.</em></h1>
-    <p class="lede">Open a booking with its reference to see the job, message your client, and check in as you go — your number and your client's number both stay hidden.</p>
+    <p class="eyebrow">Detailer Profile</p>
+    <h1>Your work, <em>your record.</em></h1>
+    <p class="lede">Your profile, your jobs, your earnings and your reviews — every number below is computed from your real bookings. Nothing is typed in by hand, and no review exists here that a client did not leave after a finished job.</p>
+    <div class="det-switch" role="group" aria-label="Choose detailer profile">
+      <button type="button" class="btn btn--dark" data-det="Maya" aria-pressed="true">Maya</button>
+      <button type="button" class="btn btn--line" data-det="Andre" aria-pressed="false">Andre</button>
+      <button type="button" class="btn btn--line" data-det="Luis" aria-pressed="false">Luis</button>
+    </div>
   </div>
 </section>
 
 <section class="section" style="padding-top:56px">
   <div class="wrap">
+    <div id="profHead"></div>
+
+    <div class="prof-sec">
+      <h3>Availability</h3>
+      <div class="avail-row">
+        <label class="switch"><input type="checkbox" id="availToggle" checked><span class="switch__tr"></span></label>
+        <p style="font-size:15.5px"><b id="availLabel">Accepting jobs</b><br><span style="color:#4A5258;font-size:14px">When this is off, new clients cannot pick you until you turn it back on. Jobs already booked are never affected.</span></p>
+      </div>
+    </div>
+
+    <div class="prof-sec">
+      <h3>Earnings</h3>
+      <p>You keep 80% of every job; Driveway Gleam keeps 20%. Pay is released the same day your client approves — or automatically 24 hours after the job is done if they go silent.</p>
+      <div class="earn-cards">
+        <div class="earn-card"><small>Earned — released to you</small><b id="earnReleased">$0</b><span>From completed, approved jobs</span></div>
+        <div class="earn-card"><small>Pending — still held</small><b id="earnPending">$0</b><span>Releases on approval or 24h after the job</span></div>
+      </div>
+      <div id="earnTableWrap"></div>
+    </div>
+
+    <div class="prof-sec">
+      <h3>Reviews from your clients</h3>
+      <div id="detReviews"></div>
+    </div>
+
+    <div class="prof-sec">
+      <h3>Notifications</h3>
+      <div id="detNotifs"></div>
+      <p style="font-size:13.5px;color:#4A5258;margin-top:12px">Text and email alerts turn on at launch — for now, your notifications live here.</p>
+    </div>
+
+    <div class="prof-sec">
+      <h3>Email notifications</h3>
+      <p>Every email for your jobs is prepared automatically the moment something happens. In this preview nothing is sent — sending turns on at launch, with these exact emails.</p>
+      <div id="detMail" style="margin-top:10px"></div>
+    </div>
+
+    <div class="prof-sec">
+      <h3>Your jobs</h3>
+      <p style="margin-bottom:6px"><b>Upcoming</b></p>
+      <div id="jobsUpcoming"></div>
+      <p style="margin:20px 0 6px"><b>Completed</b></p>
+      <div id="jobsCompleted"></div>
+    </div>
+
     <div class="lookupcard">
       <form id="wLookupForm" class="f-row">
         <input class="f-input" id="wRefInput" type="text" placeholder="Booking reference — e.g. DG-7K2P9A" style="flex:1;min-width:220px;text-transform:uppercase">
@@ -58,14 +109,42 @@
 
       <div class="job-panel">
         <h3>Job check-ins</h3>
-        <p>Each tap messages your client and updates their booking page at the same time.</p>
+        <p>Each tap messages your client, stamps the time on their timeline, and updates their booking page at the same time.</p>
         <div class="job-actions">
           <button type="button" class="btn btn--gold" data-stage="2" data-msg="I'm on my way — see you in your booked window.">On my way</button>
-          <button type="button" class="btn btn--dark" data-msg="I've arrived and I'm setting up now.">I've arrived</button>
+          <button type="button" class="btn btn--dark" data-arrive="1" data-msg="I've arrived and I'm setting up now.">I've arrived</button>
           <button type="button" class="btn btn--dark" data-stage="3" data-msg="I've started your detail — before photos are taken, then your top concerns first.">Started the detail</button>
           <button type="button" class="btn btn--gold" data-stage="4" data-msg="Your detail is done — your after-photos are ready to review on your booking page.">After-photos ready</button>
         </div>
         <p class="action-msg" id="wActionMsg"></p>
+        <div id="wJobTimes" style="margin-top:6px"></div>
+        <div style="margin-top:22px;padding-top:20px;border-top:1px solid var(--line-light)">
+          <h3 style="font-size:17px">Job photos</h3>
+          <p>Before photos protect you from old-damage claims; after photos are what your client approves. Add them here — they appear on the client's booking page.</p>
+          <div class="attach-row">
+            <label class="attach-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Add before-photos<input type="file" id="photosBefore" accept="image/*" multiple></label>
+            <label class="attach-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Add after-photos<input type="file" id="photosAfter" accept="image/*" multiple></label>
+          </div>
+          <p class="action-msg" id="wPhotoMsg"></p>
+          <div id="wPhotos"></div>
+        </div>
+        <div style="margin-top:22px;padding-top:20px;border-top:1px solid var(--line-light)">
+          <h3 style="font-size:17px">Need a different time?</h3>
+          <p>Ask the client to move this job. They accept or decline on their booking page — the price never changes, and the original time stands until they accept.</p>
+          <label class="f-label" for="rsDate">New date</label>
+          <input class="f-input" type="date" id="rsDate">
+          <label class="f-label" for="rsWindow">New arrival window</label>
+          <select class="f-select" id="rsWindow">
+            <option>8:00–9:30 AM window</option>
+            <option>11:00 AM–12:30 PM window</option>
+            <option>2:00–3:30 PM window</option>
+            <option>4:00–5:30 PM window</option>
+          </select>
+          <div class="wiz-nav" style="margin-top:16px">
+            <button type="button" class="btn btn--dark" id="rsRequestBtn">Request New Time</button>
+          </div>
+          <p class="action-msg" id="wRsMsg"></p>
+        </div>
       </div>
 
       <div class="chat-panel" id="wChatPanel">
@@ -73,9 +152,11 @@
           <h3 class="chat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>Message your client</h3>
           <div class="chat-head" id="wChatHead"></div>
           <p class="chat-privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg><span>Your number stays hidden — all messages stay on Driveway Gleam.</span></p>
+          <p class="chat-protect">Jobs booked here keep your pay protection and travel cover.</p>
         </div>
         <div class="chat-thread" id="wChatThread" aria-live="polite"></div>
         <div class="chat-bottom">
+          <div class="chat-note" id="wLeakWarn">Contact details can't be shared here — keeping chat and payment on Driveway Gleam keeps both of you protected.</div>
           <form class="chat-form" id="wChatForm">
             <input class="f-input chat-input" id="wChatInput" type="text" placeholder="Message your client…" autocomplete="off" maxlength="500">
             <button type="submit" class="btn btn--gold chat-send">Send</button>
@@ -109,6 +190,7 @@
           <li><a href="hosts.html">For Turo Hosts</a></li>
           <li><a href="join.html">Join as a Detailer</a></li>
           <li><a href="track.html">Track My Booking</a></li>
+          <li><a href="account.html">My Profile</a></li>
           <li><a href="worker.html">Detailer View</a></li>
         </ul>
       </div>
@@ -135,17 +217,19 @@
   <a class="btn btn--gold" href="book.html">Book Now</a>
 </div>
 
+
 <script src="assets/chat.js"></script>
+<script src="assets/dg-data.js"></script>
 <script src="assets/booking-card.js"></script>
 <script>
-var current = null, chatRef = null;
+var current = null, chatRef = null, selDet = 'Maya';
 var CHAT_EMPTY_WORKER = '<b>Say hello to your client.</b><p>Your client sees messages here on their booking page.</p>';
+var FIRST_AVAIL = 'First available verified detailer';
 
-function loadAll(){ try { return JSON.parse(localStorage.getItem('dg_bookings') || '[]'); } catch(x){ return []; } }
-function saveAll(all){ try { localStorage.setItem('dg_bookings', JSON.stringify(all)); } catch(x){} }
-function money(n){ return '$' + (Math.round(n * 100) / 100).toFixed(2).replace(/\.00$/, ''); }
-function pay80(total){ return '$' + (Math.round(total * 80) / 100).toFixed(2); }
-
+function loadAll(){ return DGData.loadBookings(); }
+function jobsFor(det){
+  return loadAll().filter(function(b){ return b.detailer === det; });
+}
 function renderSaved(){
   var all = loadAll();
   var wrap = document.getElementById('wSavedWrap');
@@ -155,9 +239,162 @@ function renderSaved(){
   wrap.querySelectorAll('[data-ref]').forEach(function(btn){ btn.addEventListener('click', function(){ showJob(btn.dataset.ref); }); });
 }
 
+/* ---------- profile sections for the selected detailer ---------- */
+function renderProfile(){
+  var d = DGData.DETAILERS[selDet];
+  document.querySelectorAll('.det-switch [data-det]').forEach(function(b){
+    var on = b.dataset.det === selDet;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.className = 'btn ' + (on ? 'btn--dark' : 'btn--line');
+  });
+  document.getElementById('profHead').innerHTML =
+    '<div class="prof-head"><img src="https://images.pexels.com/photos/' + d.img + '/pexels-photo-' + d.img + '.jpeg?auto=compress&cs=tinysrgb&w=400" alt="' + selDet + ', Driveway Gleam detailer">' +
+    '<div><h3>' + d.display + ' <span class="vbadge">✓ ID Verified</span></h3>' +
+    '<p>' + d.joined + '<br>Service area: ' + d.area + '<br>Kit on board: ' + d.kit + '</p></div></div>';
+
+  var avKey = 'dg_avail_' + selDet;
+  var av = localStorage.getItem(avKey);
+  var on = av !== 'off';
+  var tog = document.getElementById('availToggle');
+  tog.checked = on;
+  document.getElementById('availLabel').textContent = on ? 'Accepting jobs' : 'Paused — not accepting new jobs';
+
+  /* earnings — computed from bookings only */
+  var mine = jobsFor(selDet);
+  var done = mine.filter(function(b){ return (b.status || 0) >= 6 && !b.cancelled; });
+  var held = mine.filter(function(b){ return (b.status || 0) < 6 && !b.cancelled; });
+  var rel = done.reduce(function(s, b){ return s + DGData.pay80(b.total); }, 0);
+  var pen = held.reduce(function(s, b){ return s + DGData.pay80(b.total); }, 0);
+  document.getElementById('earnReleased').textContent = DGData.money(rel);
+  document.getElementById('earnPending').textContent = DGData.money(pen);
+  var tw = document.getElementById('earnTableWrap');
+  if(!done.length){
+    tw.innerHTML = '<div class="empty-note">No completed jobs yet — when a client approves your finished Gleam, its 80 / 20 split lands here automatically.</div>';
+  } else {
+    var rows = done.map(function(b){
+      return '<tr><td>' + DGData.esc(b.ref) + '</td><td>' + DGData.esc(b.pkg) + '</td>' +
+        '<td class="n">' + DGData.money(b.total) + '</td><td class="n">' + DGData.money(DGData.pay80(b.total)) + '</td><td class="n">' + DGData.money(DGData.fee20(b.total)) + '</td></tr>';
+    }).join('');
+    var tT = done.reduce(function(s, b){ return s + b.total; }, 0);
+    tw.innerHTML = '<table class="earn-table"><thead><tr><th>Job</th><th>Package</th><th class="n">Job total</th><th class="n">Your pay (80%)</th><th class="n">Platform (20%)</th></tr></thead><tbody>' +
+      rows + '<tr class="tot"><td colspan="2">Totals</td><td class="n">' + DGData.money(tT) + '</td><td class="n">' + DGData.money(rel) + '</td><td class="n">' + DGData.money(done.reduce(function(s, b){ return s + DGData.fee20(b.total); }, 0)) + '</td></tr></tbody></table>' +
+      tipsHTML(done) +
+      '<h4 style="font-family:var(--font-head);font-size:16px;margin-top:22px">Automatic checks — your completed jobs</h4>' +
+      done.map(function(b){ return '<p style="font-family:var(--font-head);font-weight:800;font-size:14px;margin-top:14px">' + DGData.esc(b.ref) + '</p>' + DGData.verifyHTML(b); }).join('');
+  }
+
+  /* reviews — real stored ratings only */
+  var rv = DGData.ratingsFor(selDet);
+  var rEl = document.getElementById('detReviews');
+  if(!rv.length){
+    rEl.innerHTML = '<div class="empty-note">No reviews yet — reviews appear here after your first completed jobs.</div>';
+  } else {
+    rEl.innerHTML = rv.map(function(r){
+      return '<div class="review-item"><span class="review-item__stars">' + DGData.starsStr(r.stars) + '</span>' +
+        (r.comment ? '<p>“' + DGData.esc(r.comment) + '”</p>' : '') +
+        '<small>' + DGData.esc(r.client) + ' · ' + DGData.esc(r.ref) + ' · ' + DGData.esc(DGData.dateLabel(r.ts)) + '</small></div>';
+    }).join('');
+  }
+
+  /* jobs lists */
+  function jobRow(b){
+    var st = b.cancelled ? 'Cancelled' : (DGData.STAGES[b.status || 0] || 'Booked');
+    var tag = b.cancelled ? 'paytag--cancelled' : ((b.status || 0) >= 6 ? 'paytag--released' : 'paytag--held');
+    return '<div class="bkrow-item"><div class="bkrow-item__main"><b>' + DGData.esc(b.pkg) + ' — ' + DGData.esc(b.ref) + '</b>' +
+      '<small>' + DGData.esc(b.date) + ' · ' + DGData.esc(b.window) + ' · ' + DGData.esc(b.name || '') + '</small></div>' +
+      '<span class="paytag ' + tag + '">' + DGData.esc(st) + '</span>' +
+      '<span class="bkrow-item__amt">' + DGData.money(DGData.pay80(b.total)) + ' <small style="font-size:12px;color:#4A5258;font-weight:600">your pay</small></span>' +
+      '<button type="button" class="btn btn--line" style="min-height:48px;padding:12px 20px" data-open="' + DGData.esc(b.ref) + '">Open Job</button></div>';
+  }
+  var up = mine.filter(function(b){ return !b.cancelled && (b.status || 0) < 6; });
+  var cp = mine.filter(function(b){ return !b.cancelled && (b.status || 0) >= 6; });
+  document.getElementById('jobsUpcoming').innerHTML = up.length ? up.map(jobRow).join('') : '<div class="empty-note">No upcoming jobs right now. New bookings that pick you appear here.</div>';
+  document.getElementById('jobsCompleted').innerHTML = cp.length ? cp.map(jobRow).join('') : '<div class="empty-note">No completed jobs yet.</div>';
+  document.querySelectorAll('[data-open]').forEach(function(btn){
+    btn.addEventListener('click', function(){ showJob(btn.dataset.open); });
+  });
+  renderFeeds();
+}
+function tipsHTML(done){
+  var tipped = done.filter(function(b){ return b.tip && b.tip.amount > 0; });
+  if(!tipped.length) return '';
+  var tot = tipped.reduce(function(sum, b){ return sum + b.tip.amount; }, 0);
+  return '<div class="empty-note" style="margin-top:16px"><b>Tips — ' + DGData.money(tot) + ' total.</b> ' +
+    tipped.map(function(b){ return b.ref + ': ' + DGData.money(b.tip.amount); }).join(' · ') +
+    '<br>Tips are 100% yours — Driveway Gleam takes nothing from them.</div>';
+}
+function renderFeeds(){
+  var mine = jobsFor(selDet);
+  DGData.mail.maybeReminders(mine);
+  document.getElementById('detNotifs').innerHTML = DGData.notifHTML(DGData.allNotifications(mine), 12);
+  document.getElementById('detMail').innerHTML = DGData.mail.html(DGData.mail.forBookings(mine, 'worker'));
+}
+document.querySelectorAll('.det-switch [data-det]').forEach(function(b){
+  b.addEventListener('click', function(){ selDet = b.dataset.det; renderProfile(); });
+});
+document.getElementById('availToggle').addEventListener('change', function(){
+  localStorage.setItem('dg_avail_' + selDet, this.checked ? 'on' : 'off');
+  document.getElementById('availLabel').textContent = this.checked ? 'Accepting jobs' : 'Paused — not accepting new jobs';
+});
+
+/* ---------- single job view (card, check-ins, chat) ---------- */
 function renderSummary(){
   document.getElementById('wCard').innerHTML = DGCard.html(current, {worker:true});
   renderJobState();
+  renderJobTimes();
+  renderPhotos();
+}
+function photoSetHTML(title, photos){
+  if(!photos || !photos.length) return '';
+  return '<div class="photo-set"><h5>' + title + '</h5><div class="photo-grid">' +
+    photos.map(function(p, i){ return '<figure><img src="' + p + '" alt="' + title + ' photo ' + (i + 1) + '"><figcaption>Angle ' + (i + 1) + '</figcaption></figure>'; }).join('') +
+    '</div></div>';
+}
+function renderPhotos(){
+  var el = document.getElementById('wPhotos');
+  if(!el || !current) return;
+  var b = photoSetHTML('Before', current.photosBefore), a = photoSetHTML('After', current.photosAfter);
+  el.innerHTML = (b || a) ? '<div class="photo-sets">' + b + a + '</div>' : '';
+}
+function attachPhotos(inputId, field){
+  var inp = document.getElementById(inputId);
+  if(!inp) return;
+  inp.addEventListener('change', function(){
+    if(!current || !inp.files.length) return;
+    var msg = document.getElementById('wPhotoMsg');
+    var files = Array.prototype.slice.call(inp.files).slice(0, 8);
+    var doneCount = 0, pushed = 0;
+    files.forEach(function(f){
+      DGData.downscaleImage(f, function(dataUrl){
+        doneCount++;
+        if(dataUrl){
+          if(!current[field]) current[field] = [];
+          if(current[field].length < 8){ current[field].push(dataUrl); pushed++; }
+        }
+        if(doneCount === files.length){
+          var saved = pushed > 0 && DGData.saveBooking(current);
+          renderPhotos();
+          msg.style.color = saved ? '#14532D' : '#B91C1C';
+          msg.textContent = saved
+            ? 'Photos saved — your client sees them on their booking page.'
+            : 'Those photos could not be saved on this device — try fewer or smaller photos.';
+          inp.value = '';
+        }
+      });
+    });
+  });
+}
+attachPhotos('photosBefore', 'photosBefore');
+attachPhotos('photosAfter', 'photosAfter');
+function renderJobTimes(){
+  var el = document.getElementById('wJobTimes');
+  if(!current || !current.stageTimes){ el.innerHTML = ''; return; }
+  var parts = [];
+  DGData.STAGES.forEach(function(s, i){
+    if(current.stageTimes[i]) parts.push(s + ' — ' + DGData.timeLabel(current.stageTimes[i]));
+  });
+  if(current.arrivedAt) parts.push('Arrived — ' + DGData.timeLabel(current.arrivedAt));
+  el.innerHTML = parts.length ? '<p style="font-size:13.5px;color:#4A5258">Stage times on the timeline your client sees: ' + parts.join(' · ') + '</p>' : '';
 }
 function renderJobState(){
   var msg = document.getElementById('wActionMsg');
@@ -174,21 +411,19 @@ function renderJobState(){
     btns.forEach(function(b){ b.disabled = false; b.style.opacity = ''; b.style.pointerEvents = ''; });
   }
 }
-
 function renderChat(anim){
   if(!chatRef) return;
   DGChat.render(document.getElementById('wChatThread'), DGChat.load(chatRef), 'worker', {animateLast: !!anim, emptyHTML: CHAT_EMPTY_WORKER});
 }
-
 function showJob(ref){
-  var all = loadAll();
-  var bk = null;
-  all.forEach(function(b){ if(b.ref.toUpperCase() === String(ref).toUpperCase()) bk = b; });
+  var bk = DGData.findBooking(ref);
   var errBox = document.getElementById('wLookupErr');
   if(!bk){ errBox.textContent = 'We could not find that reference on this device. Check the letters and try again.'; errBox.style.display = 'block'; document.getElementById('wResult').style.display = 'none'; return; }
   errBox.style.display = 'none';
+  DGData.ensureStamps(bk);
   current = bk;
   chatRef = bk.ref;
+  if(DGData.DETAILERS[bk.detailer]){ selDet = bk.detailer; renderProfile(); }
   document.getElementById('wRef').textContent = bk.ref;
   document.getElementById('wActionMsg').textContent = '';
   renderSummary();
@@ -199,53 +434,79 @@ function showJob(ref){
   document.getElementById('wResult').style.display = 'block';
   document.getElementById('wResult').scrollIntoView({behavior:'smooth', block:'start'});
 }
-
-function persistStatus(){
-  var all = loadAll();
-  all.forEach(function(b){ if(b.ref === current.ref) b.status = current.status; });
-  saveAll(all);
-}
-
 document.querySelectorAll('.job-actions [data-msg]').forEach(function(btn){
   btn.addEventListener('click', function(){
     if(!current) return;
     DGChat.add(chatRef, 'worker', btn.dataset.msg);
     var stage = parseInt(btn.dataset.stage || '0', 10);
-    if(stage && (current.status || 0) < stage){ current.status = stage; persistStatus(); }
+    if(btn.dataset.arrive && !current.arrivedAt) current.arrivedAt = Date.now();
+    if(stage && (current.status || 0) < stage){
+      current.status = stage;
+      DGData.stamp(current, stage);
+      DGData.saveBooking(current);
+      if(stage === 2) DGData.mail.record(current, 'on_the_way');
+      if(stage === 4) DGData.mail.record(current, 'photos_ready');
+    } else if(btn.dataset.arrive){
+      DGData.saveBooking(current);
+    }
     renderSummary();
     renderChat(true);
+    renderProfile();
     document.getElementById('wActionMsg').textContent = 'Sent — your client sees this on their booking page.';
   });
 });
-
+document.getElementById('rsRequestBtn').addEventListener('click', function(){
+  if(!current) return;
+  var msg = document.getElementById('wRsMsg');
+  var dv = document.getElementById('rsDate').value;
+  if(!dv){ msg.style.color = '#B91C1C'; msg.textContent = 'Pick the new date first.'; return; }
+  var d = new Date(dv + 'T12:00:00');
+  var nice = d.toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric', year:'numeric'});
+  current.reschedule = {date: nice, window: document.getElementById('rsWindow').value, by: 'worker', ts: Date.now(), status: 'pending'};
+  DGData.saveBooking(current);
+  DGChat.add(chatRef, 'system', 'Reschedule requested: ' + current.detailer + ' asked to move this booking to ' + nice + ' · ' + current.reschedule.window + '. Accept or keep your time on your booking page — the price never changes.');
+  DGData.mail.record(current, 'reschedule_requested');
+  renderChat(false);
+  msg.style.color = '#14532D';
+  msg.textContent = 'Request sent — your client sees it in the chat and on their booking page.';
+});
 document.getElementById('wChatForm').addEventListener('submit', function(e){
   e.preventDefault();
   var inp = document.getElementById('wChatInput');
   var text = inp.value.trim();
   if(!text || !chatRef) return;
-  DGChat.add(chatRef, 'worker', text);
+  var res = DGChat.add(chatRef, 'worker', text);
+  if(res === null) return; /* blocked by the contact filter — warning shown, input kept */
   inp.value = '';
   renderChat(true);
   inp.focus();
 });
-
+document.addEventListener('dg-chat-blocked', function(e){
+  if(chatRef && e.detail && String(e.detail.ref).toUpperCase() === String(chatRef).toUpperCase()){
+    var w = document.getElementById('wLeakWarn');
+    w.classList.add('show');
+    clearTimeout(w._t);
+    w._t = setTimeout(function(){ w.classList.remove('show'); }, 7000);
+  }
+});
 document.getElementById('wLookupForm').addEventListener('submit', function(e){
   e.preventDefault();
   showJob(document.getElementById('wRefInput').value.trim());
 });
-
 /* If the client page is open in another tab on this device, stay in sync. */
 window.addEventListener('storage', function(e){
-  if(!current) return;
   if(e.key === 'dg_bookings'){
-    var all = loadAll();
-    all.forEach(function(b){ if(b.ref === current.ref) current = b; });
-    renderSummary();
+    renderSaved();
+    renderProfile();
+    if(current){
+      var fresh = DGData.findBooking(current.ref);
+      if(fresh){ current = fresh; renderSummary(); }
+    }
   }
   if(chatRef && e.key === DGChat.key(chatRef)) renderChat(false);
 });
-
 renderSaved();
+renderProfile();
 var q = new URLSearchParams(location.search).get('ref');
 if(q){ document.getElementById('wRefInput').value = q; showJob(q); }
 </script>
