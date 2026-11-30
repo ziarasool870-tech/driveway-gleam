@@ -159,6 +159,18 @@
                 </div>
               </div>
               <div>
+                <label class="f-label" for="bEmail">Email — your profile and receipt live here</label>
+                <div class="f-wrap">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                  <input class="f-input f-input--icon" type="email" id="bEmail" placeholder="you@example.com" autocomplete="email">
+                </div>
+                <p class="welcome-back" id="welcomeBack">Welcome back — your details are filled in from your Driveway Gleam profile. Change anything that has moved.</p>
+              </div>
+              <div id="bAddrPickWrap">
+                <label class="f-label" for="bAddrPick" id="bAddrPickLabel" style="display:none">Use a saved address</label>
+                <select class="f-select" id="bAddrPick" style="display:none"></select>
+              </div>
+              <div>
                 <label class="f-label" for="bAddress">Street address — where the car will be</label>
                 <div class="f-wrap">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -239,7 +251,7 @@
             </div>
             <p style="font-size:15.5px;color:#4A5258;max-width:620px">The day before, you get a text with your detailer's name and photo. Follow every stage live on your track page.</p>
             <div class="conf-after">
-              <p><b>After your Gleam:</b> your payment stays held — you are not charged until you approve the finished car. Then your receipt and rating live on your track page.</p>
+              <p><b>After your Gleam:</b> your payment stays held — you are not charged until you approve the finished car. Your booking, receipt and rating live on your track page and in <a href="account.html" style="color:var(--gold-dark);font-weight:700">your profile</a> — created just now under your email, no password needed in this preview.</p>
               <p><b>48-Hour Re-Clean Promise:</b> spot something we missed within 48 hours and we come back and re-clean that spot free.</p>
               <p style="margin-top:12px"><a id="confBookAgain" href="book.html" style="color:var(--gold-dark);font-weight:700">Book another car</a> &nbsp;·&nbsp; <a href="plan.html" style="color:var(--gold-dark);font-weight:700">Keep it gleaming — see the Gleam Plan</a></p>
             </div>
@@ -295,6 +307,7 @@
           <li><a href="hosts.html">For Turo Hosts</a></li>
           <li><a href="join.html">Join as a Detailer</a></li>
           <li><a href="track.html">Track My Booking</a></li>
+          <li><a href="account.html">My Profile</a></li>
           <li><a href="worker.html">Detailer View</a></li>
         </ul>
       </div>
@@ -321,6 +334,7 @@
   <a class="btn btn--gold" href="book.html">Book Now</a>
 </div>
 
+<script src="assets/dg-data.js"></script>
 <script src="assets/booking-card.js"></script>
 <script>
 var BASE = {essential:99, full:199, premium:299};
@@ -490,14 +504,48 @@ if(qs.get('detailer')){
 (function(){ var d = new Date(); d.setDate(d.getDate()+1); var iso = d.toISOString().slice(0,10); var el = document.getElementById('bDate'); el.min = iso; el.value = iso; })();
 refreshTotals();
 
+/* Returning client? Typing a known email fills the saved profile in —
+   the profile is created once, at the first booking, and reused forever. */
+document.getElementById('bEmail').addEventListener('change', function(){
+  var p = DGData.getProfile(this.value);
+  var note = document.getElementById('welcomeBack');
+  if(!p){ note.classList.remove('show'); return; }
+  if(p.name) document.getElementById('bName').value = p.name;
+  if(p.phone) document.getElementById('bPhone').value = p.phone;
+  var pick = document.getElementById('bAddrPick');
+  pick.innerHTML = '';
+  if(p.addresses && p.addresses.length){
+    p.addresses.forEach(function(a, i){
+      var o = document.createElement('option');
+      o.value = DGData.addrText(a);
+      o.textContent = DGData.addrLabel(a) + ' — ' + DGData.addrText(a);
+      pick.appendChild(o);
+    });
+    pick.style.display = 'block';
+    document.getElementById('bAddrPickLabel').style.display = 'block';
+    document.getElementById('bAddress').value = DGData.addrText(p.addresses[p.addresses.length - 1]);
+    pick.value = DGData.addrText(p.addresses[p.addresses.length - 1]);
+  } else {
+    pick.style.display = 'none';
+    document.getElementById('bAddrPickLabel').style.display = 'none';
+  }
+  note.classList.add('show');
+});
+document.getElementById('bAddrPick').addEventListener('change', function(){
+  if(this.value) document.getElementById('bAddress').value = this.value;
+});
+
 document.getElementById('wizForm').addEventListener('submit', function(e){
   e.preventDefault();
   var name = document.getElementById('bName').value.trim();
   var phone = document.getElementById('bPhone').value.trim();
+  var email = document.getElementById('bEmail').value.trim();
   var address = document.getElementById('bAddress').value.trim();
   if(!name || !phone || !address){ err('err4','Please add your name, mobile number, and the address where the car will be.'); return; }
+  if(!DGData.validEmail(email)){ err('err4','Please add a valid email — your booking profile, receipt and review live under it.'); return; }
   err('err4','');
   var ref = 'DG-' + Math.random().toString(36).slice(2,8).toUpperCase();
+  var nowIso = new Date().toISOString();
   var booking = {
     ref: ref,
     zip: document.getElementById('bZip').value.trim(),
@@ -509,11 +557,21 @@ document.getElementById('wizForm').addEventListener('submit', function(e){
     date: fmtDate(document.getElementById('bDate').value),
     window: document.getElementById('bWindow').value,
     name: name, phone: phone, address: address,
+    clientEmail: DGData.normEmail(email),
     concerns: document.getElementById('bConcerns').value.trim(),
     scent: document.getElementById('bScent').value,
     status: 0,
-    created: new Date().toISOString()
+    stageTimes: {'0': Date.now()},
+    created: nowIso
   };
+  /* Permanent client profile — created once here, updated (never
+     duplicated) on every later booking with the same email. */
+  DGData.upsertProfile({name: name, email: email, phone: phone, address: address});
+  DGData.setCurrentEmail(email);
+  /* Prepared emails — booking confirmed for both sides, plus the
+     meet-your-detailer email when a named detailer was picked. */
+  DGData.mail.record(booking, 'confirmed');
+  if(booking.detailer !== 'First available verified detailer') DGData.mail.record(booking, 'assigned');
   // Card fields are never read into the booking and never stored.
   var all = [];
   try { all = JSON.parse(localStorage.getItem('dg_bookings') || '[]'); } catch(x) { all = []; }
