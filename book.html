@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2048%2048%27%3E%3Crect%20width%3D%2748%27%20height%3D%2748%27%20rx%3D%2711%27%20fill%3D%27%230E1113%27%2F%3E%3Cg%20transform%3D%27translate%284.8%206%29%20scale%28.8%29%27%20fill%3D%27%23C9A24B%27%3E%3Cpath%20d%3D%22M5%2033v-2.6c0-1.7%201.2-2.9%203.2-3.5l5.8-1.4c3.2-4.6%207.4-7.2%2012.5-7.2%205.1%200%208.9%202.5%2012.1%207l3.4%201.4c2%20.6%203%202%203%203.7V33c0%20.8-.7%201.5-1.5%201.5h-3.1a5.6%205.6%200%200%200-11.2%200H19.3a5.6%205.6%200%200%200-11.2%200H6.5C5.7%2034.5%205%2033.8%205%2033Z%22%2F%3E%3Cpath%20d%3D%22M17.1%2024.9c2.3-3.5%205.3-5.1%209.2-5.1%203.9%200%206.7%201.6%209%205.1Z%22%20fill%3D%22%23C7CDD4%22%20opacity%3D%22.38%22%2F%3E%3Ccircle%20cx%3D%2213.7%22%20cy%3D%2234.5%22%20r%3D%223.5%22%2F%3E%3Ccircle%20cx%3D%2235.9%22%20cy%3D%2234.5%22%20r%3D%223.5%22%2F%3E%3Ccircle%20cx%3D%2213.7%22%20cy%3D%2234.5%22%20r%3D%221.5%22%20fill%3D%22%230E1113%22%2F%3E%3Ccircle%20cx%3D%2235.9%22%20cy%3D%2234.5%22%20r%3D%221.5%22%20fill%3D%22%230E1113%22%2F%3E%3Cpath%20d%3D%22M38.5%202.5%2039.9%206.6%2044%208l-4.1%201.4-1.4%204.1-1.4-4.1L33%208l4.1-1.4Z%22%2F%3E%3Cpath%20d%3D%22M29.8%206.2l.8%202.3%202.3.8-2.3.8-.8%202.3-.8-2.3-2.3-.8%202.3-.8Z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 </head>
-<body class="dg-v2 dg-v3 bookpage dg-v4">
+<body class="dg-v2 dg-v3 bookpage dg-v4 dg-v5">
 
 <header class="header">
   <div class="wrap header__in">
@@ -174,42 +174,42 @@
                 </div>
               </div>
               <div>
-                <label class="f-label" for="bScent">Finishing scent</label>
+                <label class="f-label" for="bScent">Finishing scent (Unscented recommended)</label>
                 <select class="f-select" id="bScent">
-                  <option>Unscented (recommended)</option>
-                  <option>Light Fresh</option>
-                  <option>New Car</option>
+                  <option value="Unscented (recommended)">Unscented</option>
+                  <option value="Light Fresh">Light Fresh</option>
+                  <option value="New Car">New Car</option>
                 </select>
               </div>
             </div>
             <div class="payblock">
               <span class="f-label">Payment — held safely until you approve the shine</span>
-              <div class="paycard" aria-hidden="true">
-                <div class="paycard__top">
-                  <svg class="paycard__chip" viewBox="0 0 44 32" fill="none" aria-hidden="true"><rect x="1" y="1" width="42" height="30" rx="6" fill="#C9A24B"/><path d="M1 11h13M1 21h13M43 11H30M43 21H30M14 1v30M30 1v30" stroke="#0E1113" stroke-width="1.6" opacity=".45"/></svg>
-                  <span class="paycard__brand">Driveway <span>Gleam</span></span>
-                </div>
-                <p class="paycard__num" id="pcNum">•••• •••• •••• ••••</p>
-                <div class="paycard__row">
-                  <span>Card holder<b id="pcName">Your name</b></span>
-                  <span>Expires<b id="pcExp">MM / YY</b></span>
-                  <span>Status<b>Held safely</b></span>
-                </div>
-              </div>
               <div class="payfields">
-                <input class="f-input" type="text" id="cardNum" inputmode="numeric" autocomplete="off" placeholder="Card number" maxlength="23">
+                <div>
+                  <label class="f-label" for="cardNum">Card number</label>
+                  <input class="f-input" type="text" id="cardNum" inputmode="numeric" autocomplete="off" placeholder="Card number" maxlength="23">
+                </div>
                 <div class="f-row">
-                  <input class="f-input" type="text" id="cardExp" inputmode="numeric" autocomplete="off" placeholder="Expiry (MM / YY)" maxlength="9" style="flex:1;min-width:140px">
-                  <input class="f-input" type="text" id="cardCvc" inputmode="numeric" autocomplete="off" placeholder="CVC" maxlength="4" style="flex:1;min-width:120px">
-                  <input class="f-input" type="text" id="cardName" autocomplete="off" placeholder="Name on card" style="flex:2;min-width:180px">
+                  <div style="flex:1;min-width:0">
+                    <label class="f-label" for="cardExp">Expiry</label>
+                    <input class="f-input" type="text" id="cardExp" inputmode="numeric" autocomplete="off" placeholder="MM / YY" maxlength="9">
+                  </div>
+                  <div style="flex:1;min-width:0">
+                    <label class="f-label" for="cardCvc">CVC</label>
+                    <input class="f-input" type="text" id="cardCvc" inputmode="numeric" autocomplete="off" placeholder="CVC" maxlength="4">
+                  </div>
+                </div>
+                <div>
+                  <label class="f-label" for="cardName">Name on card</label>
+                  <input class="f-input" type="text" id="cardName" autocomplete="off" placeholder="Name on card">
                 </div>
               </div>
               <div class="shieldrow">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
-                <p><b>Held safely until you approve the shine.</b> Your card places a hold — the payment is released to your detailer only after you approve the finished car, or automatically 24 hours after completion.</p>
+                <p><b>Held safely until you approve the shine</b> — you are not charged today.</p>
               </div>
               <div class="totalrow"><span class="t">Total — locked at this price</span><span class="amt" id="totalAmt4">$199</span></div>
-              <p class="heldline">Your card places a hold for this amount. The payment is released to your detailer only after you approve the finished car — or automatically 24 hours after completion. The 48-Hour Re-Clean Promise applies either way.</p>
+              <p class="heldline">The payment is released to your detailer only after you approve the finished car — or automatically 24 hours after completion. The 48-Hour Re-Clean Promise applies either way.</p>
             </div>
             <div class="err" id="err4"></div>
             <div class="wiz-nav">
@@ -477,15 +477,7 @@ function buildSummary(){
   refreshTotals();
 }
 
-// Card preview mirror (display only — card fields are never read into the booking and never stored)
-function mirrorCard(){
-  var raw = document.getElementById('cardNum').value.replace(/\D/g,'').slice(0,16);
-  var padded = (raw + '••••••••••••••••').slice(0,16);
-  document.getElementById('pcNum').textContent = padded.replace(/(.{4})/g,'$1 ').trim();
-  document.getElementById('pcName').textContent = document.getElementById('cardName').value.trim() || 'Your name';
-  document.getElementById('pcExp').textContent = document.getElementById('cardExp').value.trim() || 'MM / YY';
-}
-['cardNum','cardName','cardExp'].forEach(function(id){ document.getElementById(id).addEventListener('input', mirrorCard); });
+// Card fields are display-only in this demo — they are never read into the booking and never stored.
 
 // Preselect from links: ?zip= and ?detailer=
 if(qs.get('zip')){ document.getElementById('bZip').value = qs.get('zip'); }
