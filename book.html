@@ -5,6 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Book a Detail — Driveway Gleam | Mobile Car Detailing in Houston</title>
 <meta name="description" content="Book a verified mobile detailer in Houston in under 2 minutes. Flat prices from $99, payment held until you approve the shine.">
+<link rel="canonical" href="https://ziarasool870-tech.github.io/driveway-gleam/book.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Driveway Gleam">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Book a Detail — Driveway Gleam | Mobile Car Detailing in Houston">
+<meta property="og:description" content="Book a verified mobile detailer in Houston in under 2 minutes. Flat prices from $99, payment held until you approve the shine.">
+<meta property="og:url" content="https://ziarasool870-tech.github.io/driveway-gleam/book.html">
+<meta property="og:image" content="https://images.pexels.com/photos/6873121/pexels-photo-6873121.jpeg?auto=compress&cs=tinysrgb&w=1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Book a Detail — Driveway Gleam | Mobile Car Detailing in Houston">
+<meta name="twitter:description" content="Book a verified mobile detailer in Houston in under 2 minutes. Flat prices from $99, payment held until you approve the shine.">
+<meta name="twitter:image" content="https://images.pexels.com/photos/6873121/pexels-photo-6873121.jpeg?auto=compress&cs=tinysrgb&w=1200">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -63,6 +75,16 @@
               <label class="sizecard"><input type="radio" name="size" value="car" checked><span class="sizecard__check">✓</span><span class="sizecard__card"><span class="sizecard__photo"><img src="https://images.pexels.com/photos/29355951/pexels-photo-29355951.jpeg?auto=compress&cs=tinysrgb&w=800" alt="A sedan car" loading="lazy"></span><span class="sizecard__t">Car</span><span class="sizecard__s">Included in the package price</span></span></label>
               <label class="sizecard"><input type="radio" name="size" value="suv"><span class="sizecard__check">✓</span><span class="sizecard__card"><span class="sizecard__photo"><img src="https://images.pexels.com/photos/3370332/pexels-photo-3370332.jpeg?auto=compress&cs=tinysrgb&w=800" alt="An SUV" loading="lazy"></span><span class="sizecard__t">SUV / Truck</span><span class="sizecard__s">+$20–$30, by package</span></span></label>
               <label class="sizecard"><input type="radio" name="size" value="xl"><span class="sizecard__check">✓</span><span class="sizecard__card"><span class="sizecard__photo"><img src="https://images.pexels.com/photos/25851807/pexels-photo-25851807.jpeg?auto=compress&cs=tinysrgb&w=800" alt="A pickup truck" loading="lazy"></span><span class="sizecard__t">3-Row / XL</span><span class="sizecard__s">+$30–$50, by package</span></span></label>
+            </div>
+            <div class="waitlist" id="waitlistBox" hidden>
+              <p class="wl-title">Not in your area yet? Join the waitlist.</p>
+              <p class="wl-sub">We open new Houston areas in launch order — waitlist ZIPs go first. We will text you the moment your area opens. No spam, ever.</p>
+              <div class="f-row">
+                <input class="f-input" type="text" id="wlName" placeholder="Your name" autocomplete="name" style="flex:1;min-width:160px">
+                <input class="f-input" type="tel" id="wlPhone" placeholder="Mobile number" autocomplete="tel" style="flex:1;min-width:160px">
+              </div>
+              <div class="wiz-nav" style="justify-content:flex-start"><button type="button" class="btn btn--dark" id="wlBtn">Join the Waitlist</button></div>
+              <p class="wl-ok" id="wlOk" role="status"></p>
             </div>
             <p class="pkg-note" style="margin-top:20px">One simple size grid: SUV / Truck adds $30 to Full and Premium ($20 to Essential); 3-Row / XL adds $50 to Full and Premium ($30 to Essential). That grid is the only adjustment — ever.</p>
             <div class="err" id="err1"></div>
@@ -199,21 +221,21 @@
               <div class="payfields">
                 <div>
                   <label class="f-label" for="cardNum">Card number</label>
-                  <input class="f-input" type="text" id="cardNum" inputmode="numeric" autocomplete="off" placeholder="Card number" maxlength="23">
+                  <input class="f-input" type="text" id="cardNum" inputmode="numeric" autocomplete="cc-number" placeholder="Card number" maxlength="23">
                 </div>
                 <div class="f-row">
                   <div style="flex:1;min-width:0">
                     <label class="f-label" for="cardExp">Expiry</label>
-                    <input class="f-input" type="text" id="cardExp" inputmode="numeric" autocomplete="off" placeholder="MM / YY" maxlength="9">
+                    <input class="f-input" type="text" id="cardExp" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" maxlength="9">
                   </div>
                   <div style="flex:1;min-width:0">
                     <label class="f-label" for="cardCvc">CVC</label>
-                    <input class="f-input" type="text" id="cardCvc" inputmode="numeric" autocomplete="off" placeholder="CVC" maxlength="4">
+                    <input class="f-input" type="text" id="cardCvc" inputmode="numeric" autocomplete="cc-csc" placeholder="CVC" maxlength="4">
                   </div>
                 </div>
                 <div>
                   <label class="f-label" for="cardName">Name on card</label>
-                  <input class="f-input" type="text" id="cardName" autocomplete="off" placeholder="Name on card">
+                  <input class="f-input" type="text" id="cardName" autocomplete="cc-name" placeholder="Name on card">
                 </div>
               </div>
               <div class="shieldrow">
@@ -387,12 +409,26 @@ document.getElementById('bWindow').addEventListener('change', updateSummary);
 function zipCheck(){
   var zip = document.getElementById('bZip').value.trim();
   var m = document.getElementById('zipMsg');
-  if(!/^\d{5}$/.test(zip)){ m.textContent = 'Please enter a 5-digit ZIP code.'; m.style.color = '#B91C1C'; return false; }
+  var wl = document.getElementById('waitlistBox');
+  if(!/^\d{5}$/.test(zip)){ m.textContent = 'Please enter a 5-digit ZIP code.'; m.style.color = '#B91C1C'; if(wl) wl.hidden = true; return false; }
   var p = parseInt(zip.slice(0,3),10);
-  if(p>=770 && p<=775){ m.textContent = 'Yes — we detail in your area.'; m.style.color = '#1F9D63'; return true; }
-  m.textContent = 'We are not in your area yet. Join the waitlist on our FAQ page and we will text you the moment we arrive.';
-  m.style.color = '#9A7B2D'; return false;
+  if(p>=770 && p<=775){ m.textContent = 'Yes — we detail in your area.'; m.style.color = '#1F9D63'; if(wl) wl.hidden = true; return true; }
+  m.textContent = 'We are not in your area yet — join the waitlist below and we will text you the moment we arrive.';
+  m.style.color = '#9A7B2D'; if(wl) wl.hidden = false; return false;
 }
+document.getElementById('wlBtn').addEventListener('click', function(){
+  var name = document.getElementById('wlName').value.trim();
+  var phone = document.getElementById('wlPhone').value.trim();
+  var ok = document.getElementById('wlOk');
+  if(!name || phone.replace(/\D/g,'').length < 7){ ok.textContent = 'Please add your name and a mobile number so we can text you.'; ok.style.color = '#B91C1C'; return; }
+  var list = [];
+  try { list = JSON.parse(localStorage.getItem('dg_waitlist') || '[]'); } catch(x) { list = []; }
+  list.push({name: name, phone: phone, zip: document.getElementById('bZip').value.trim(), ts: new Date().toISOString()});
+  try { localStorage.setItem('dg_waitlist', JSON.stringify(list)); } catch(x) {}
+  ok.textContent = 'You are on the list, ' + name.split(' ')[0] + '. We will text ' + phone + ' the moment your area opens.';
+  ok.style.color = '#1F9D63';
+  document.getElementById('wlBtn').disabled = true;
+});
 document.getElementById('bZip').addEventListener('change', zipCheck);
 
 function railTo(n){
@@ -490,7 +526,7 @@ function buildSummary(){
 // Card fields are display-only in this demo — they are never read into the booking and never stored.
 
 // Preselect from links: ?zip=, ?detailer= and ?pkg= (book-again)
-if(qs.get('zip')){ document.getElementById('bZip').value = qs.get('zip'); }
+if(qs.get('zip')){ var bz = document.getElementById('bZip'); bz.value = qs.get('zip'); bz.dispatchEvent(new Event('change', {bubbles:true})); }
 if(qs.get('pkg')){
   var pkgRadio = document.querySelector('input[name="pkg"][value="' + qs.get('pkg') + '"]');
   if(pkgRadio) pkgRadio.checked = true;
