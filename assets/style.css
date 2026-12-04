@@ -863,3 +863,10 @@ body.dg-v4 .sumcard__pkg>div{min-width:0;flex:1 1 150px}
 .mail-preview summary{font-family:var(--font-head);font-size:13.5px;font-weight:800;color:var(--gold-dark);cursor:pointer;min-height:32px;padding:6px 0}
 .mail-preview p{font-size:14px;color:#4A5258;line-height:1.55;background:var(--off);border:1px solid var(--line-light);border-radius:12px;padding:14px 16px;margin-top:6px}
 .chat-protect{font-size:13.5px;line-height:1.5;color:var(--gold-dark);font-weight:600;margin-top:6px}
+
+/* ===== v8 audit fixes ===== */
+body.workerpage .mobilebar{display:none!important}
+.waitlist{margin-top:22px;border:1.5px dashed rgba(201,162,75,.55);border-radius:18px;padding:22px;background:#FFFDF6}
+.waitlist .wl-title{font-family:var(--font-head);font-weight:800;font-size:18px;color:var(--ink)}
+.waitlist .wl-sub{font-size:14.5px;color:#4A5258;margin:6px 0 16px;max-width:560px}
+.waitlist .wl-ok{font-size:15px;font-weight:600;margin-top:12px;min-height:20px}
